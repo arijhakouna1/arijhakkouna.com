@@ -37,6 +37,35 @@ npm test                          # 390×844, 768×1024 and 1440×900
 The suite builds the site, then checks every route at the three viewports: one `<h1>`, no horizontal
 scroll, skip link first in the tab order, zero serious/critical axe-core violations, no console errors.
 Screenshots are written to `test-results/screens/<viewport>/<page>.png` (git-ignored).
+Other suites: interactions (story dialog, terminal, quiz, form with a mocked Web3Forms), SEO (meta,
+canonical, social card, heading order, sitemap, robots) and security headers: `tests/headers.spec.ts`
+applies `public/_headers` to the preview server and fails on any CSP violation.
+
+## Brand images
+
+`public/og.png` (1200×630 social card, no photo), `public/favicon-32.png` and `public/apple-touch-icon.png`
+are generated from the logo mark and the self-hosted fonts:
+
+```bash
+npm run brand:assets
+```
+
+## Security headers
+
+`public/_headers` (Cloudflare Pages) sets a strict CSP: `script-src` and `style-src` are `'self'` only, so
+the build never inlines scripts or styles (`astro.config.mjs`: `inlineStylesheets: 'never'`,
+`assetsInlineLimit: 0`) and components never use `style="…"` (accent colours are classes, `.bg-*`).
+Allowed third parties: Web3Forms (`api.web3forms.com`, form) and Cloudflare Web Analytics
+(`static.cloudflareinsights.com`, `cloudflareinsights.com`). Adding any other one means updating the CSP.
+`Permissions-Policy` keeps `interest-cohort=()` as specified; Chrome logs a harmless warning for it.
+
+## Environment
+
+| Name | Where | Notes |
+|---|---|---|
+| `PUBLIC_WEB3FORMS_ACCESS_KEY` | Cloudflare Pages build env | Web3Forms access key, public by design. Without it the form shows the error message. |
+
+Cloudflare Web Analytics is enabled in the Cloudflare dashboard (automatic setup for Pages): no token in this repo.
 
 ## Project structure
 
@@ -49,7 +78,8 @@ src/
   pages/             one file per route (+ challenges/[slug])
   styles/            tokens.css (design tokens), global.css, fonts.css
   config.ts          SHOW_LANG_SWITCH = false (EN/FR switch hidden in V1)
-public/              favicon, robots.txt
+public/              favicons, og.png, robots.txt, _headers
+scripts/             generate-brand-assets.mjs
 tests/               Playwright + axe-core
 reference/           mockups, diagrams, terminal spec, logo (inputs, not shipped)
 ```
