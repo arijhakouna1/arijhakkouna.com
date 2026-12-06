@@ -65,7 +65,8 @@ export const services = {
       },
       {
         label: 'Basics',
-        items: ['Azure', 'AWS', 'VM creation', 'network and firewall rules', 'Windows Server (notions)'],
+        // Mockup shows "VM creation, network and firewall rules" as one chip.
+        items: ['Azure', 'AWS', 'VM creation, network and firewall rules', 'Windows Server (notions)'],
       },
       {
         label: 'Academic',

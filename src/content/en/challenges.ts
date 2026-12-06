@@ -11,7 +11,7 @@ export interface Challenge {
   summary: { problem: string; fix: string; result: string };
   problem: string;
   whatIDid: string[];
-  fix?: string[]; // network only
+  fix?: string; // network only
   result: string;
   stack: string[];
 }
@@ -146,12 +146,7 @@ export const challenges: Challenge[] = [
       'Found weak cables and switches, and removed them, even though they were not the root cause.',
       "Found the two real causes: the 5G boxes' Wi-Fi interfering with the office access points, and congestion on the LAN between the users' PCs and the production and dev servers. The production server also hosts the VPN.",
     ],
-    fix: [
-      'Wi-Fi switched off on the 5G boxes, which now work over Ethernet only',
-      'QoS on pfSense to put VPN traffic first and cap WAN downloads',
-      'good habits shared with the team',
-      'everything documented in a written report.',
-    ],
+    fix: 'Wi-Fi switched off on the 5G boxes, which now work over Ethernet only · QoS on pfSense to put VPN traffic first and cap WAN downloads · good habits shared with the team · everything documented in a written report.',
     result: 'A stable connection, and the VPN working normally again.',
     stack: ['pfSense', 'QoS', 'Bash', 'network monitoring', 'Wi-Fi'],
   },

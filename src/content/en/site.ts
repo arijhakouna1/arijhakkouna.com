@@ -29,6 +29,7 @@ export const a11y = {
   mainNav: 'Main',
   stages: 'Site stages',
   footerLinks: 'Contact links',
+  close: 'Close', // from the mockups (story window ✕)
 } as const;
 
 export const announcement = {
