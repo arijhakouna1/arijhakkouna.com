@@ -1,6 +1,8 @@
 ---
-// Contact block (Home and /contact): text column + form. The form is wired in Phase 4.
-import { contactBlock as c, site } from '../content/en';
+// Contact block (Home and /contact): text column + form.
+// Without JS the form posts natively to Web3Forms. With JS (scripts/contact-form.ts) it is sent with fetch
+// and the result is shown inline. Nothing is stored on this site.
+import { contactBlock as c, contactDelivery, site } from '../content/en';
 import Kicker from './Kicker.astro';
 
 interface Props {
@@ -8,6 +10,8 @@ interface Props {
   headingLevel?: 'h2';
 }
 const { number } = Astro.props;
+// Public by design (Web3Forms "access key" = alias of the inbox). Set in the build environment, never in the repo.
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 ---
 
 <section id="contact" class="contact" aria-labelledby="contact-title">
@@ -25,20 +29,30 @@ const { number } = Astro.props;
         <p class="contact__sticker hand">{c.sticker}</p>
       </div>
 
-      <form class="form" method="post" data-contact-form>
+      <form class="form" method="post" action={contactDelivery.endpoint} data-contact-form>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value={contactDelivery.subject} />
+        <input type="hidden" name="from_name" value={contactDelivery.fromName} />
+        <!-- Honeypot: invisible to people, bots tick it. -->
+        <div class="form__hp" aria-hidden="true">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="form__row">
           <label class="field">
             <span>{c.form.name.label}</span>
-            <input type="text" name="name" autocomplete="name" required placeholder={c.form.name.placeholder} />
+            <input type="text" name="name" autocomplete="name" required maxlength="200" placeholder={c.form.name.placeholder} aria-describedby="contact-name-error" />
+            <span class="field__error" id="contact-name-error" data-field-error></span>
           </label>
           <label class="field">
             <span>{c.form.email.label}</span>
-            <input type="email" name="email" autocomplete="email" required placeholder={c.form.email.placeholder} />
+            <input type="email" name="email" autocomplete="email" required maxlength="254" placeholder={c.form.email.placeholder} aria-describedby="contact-email-error" />
+            <span class="field__error" id="contact-email-error" data-field-error></span>
           </label>
         </div>
         <label class="field">
           <span>{c.form.need.label}</span>
-          <textarea name="message" rows="4" required placeholder={c.form.need.placeholder}></textarea>
+          <textarea name="message" rows="4" required maxlength="5000" placeholder={c.form.need.placeholder} aria-describedby="contact-message-error"></textarea>
+          <span class="field__error" id="contact-message-error" data-field-error></span>
         </label>
         <div class="form__checks">
           <label class="check">
@@ -52,10 +66,15 @@ const { number } = Astro.props;
         </div>
         <p class="form__note">{c.form.note}</p>
         <button class="btn btn--primary form__submit" type="submit">{c.form.submit}</button>
+        <p class="form__status" role="status" aria-live="polite" data-form-status></p>
       </form>
     </div>
   </div>
 </section>
+
+<script>
+  import '../scripts/contact-form';
+</script>
 
 <style>
   .contact {
@@ -170,6 +189,41 @@ const { number } = Astro.props;
     height: 18px;
     margin: 0;
     accent-color: var(--forest);
+  }
+  .form__hp {
+    display: none;
+  }
+  .field__error {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--raspberry);
+  }
+  .field__error:empty {
+    display: none;
+  }
+  .field :is(input, textarea)[aria-invalid='true'] {
+    border-color: var(--raspberry);
+  }
+  .form__status:empty {
+    display: none;
+  }
+  .form__status {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: var(--radius-control);
+  }
+  .form__status[data-state='success'] {
+    background: var(--pistachio);
+    color: var(--forest);
+  }
+  .form__status[data-state='error'] {
+    background: var(--blush);
+    color: var(--forest);
+  }
+  .form__submit[aria-busy='true'] {
+    opacity: 0.7;
+    cursor: progress;
   }
   .form__note {
     font-size: 13px;

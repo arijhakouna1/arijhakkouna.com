@@ -32,3 +32,10 @@ export const contactPage = {
     },
   ],
 } as const;
+
+// Contact form delivery (Web3Forms). Not shown on the site: used for the email Arij receives.
+export const contactDelivery = {
+  endpoint: 'https://api.web3forms.com/submit',
+  subject: 'New message from arijhakkouna.com',
+  fromName: 'arijhakkouna.com',
+} as const;
