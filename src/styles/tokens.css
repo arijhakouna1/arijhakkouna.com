@@ -1,0 +1,53 @@
+/* Design tokens — from CLAUDE.md §4 and the validated mockups. */
+:root {
+  /* Brand colours (CLAUDE.md §4) */
+  --forest: #1e3b28; /* main text, dark bands, primary buttons */
+  --sage: #4b5a50; /* secondary text */
+  --pink: #d9748a; /* lines, borders, stage dots — never small text */
+  --raspberry: #b2275f; /* kickers, links, small accent text */
+  --blush: #ffd3e6; /* announcement bar, active nav pill, badges */
+  --ballet: #fff5f8; /* soft section background */
+  --pistachio: #c9e7b3; /* badges, "Production" in slogan */
+  --mint: #eef7e6; /* soft green section background */
+  --lavender: #e4daff; /* badges, diagram boxes */
+  --nude: #f2dfd0; /* badges */
+  --slogan-pink: #f3a9bd; /* "Pink outside," on dark */
+  --white: #ffffff;
+
+  /* Supporting shades used by the mockups */
+  --forest-2: #2f5a3c; /* small green text on white, dark chips on forest */
+  --line: #eadde3; /* hairline borders, back-to-top pill */
+  --line-soft: #f1e4ea; /* mobile nav pill border */
+  --track: #f6dce4; /* stage bar segments not reached yet */
+  --input-border: #d8ccd2;
+  --highlight: #f3c1cd; /* marker under a highlighted word */
+  --on-dark-soft: #d6e8cb; /* body text on forest */
+  --status-green: #7fd08f; /* "all systems calm" dot */
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Shape and depth */
+  --shadow-card: 0 14px 36px rgba(30, 59, 40, 0.09);
+  --radius-control: 12px;
+  --radius-card: 24px;
+  --radius-card-sm: 20px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --content-max: 1240px;
+  --gutter: 32px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 180ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 18px;
+  }
+}
