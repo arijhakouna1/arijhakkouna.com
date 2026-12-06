@@ -1,8 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import StoryDialog from '../components/StoryDialog.astro';
 import { experience, seo } from '../content/en';
 import { accent } from '../lib/accents';
+
+// Each story once, in timeline order.
+const storySlugs = [...new Set(experience.versions.flatMap((v) => v.items.flatMap((item) => (item.story ? [item.story] : []))))];
 ---
 
 <BaseLayout title={seo.experience.title} description={seo.experience.description} current="experience" stage="experience">
@@ -56,6 +60,7 @@ import { accent } from '../lib/accents';
       </ol>
     </div>
   </section>
+  <StoryDialog slugs={storySlugs} />
 </BaseLayout>
 
 <style>

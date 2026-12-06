@@ -5,6 +5,8 @@ import SiteMap from '../components/SiteMap.astro';
 import Kicker from '../components/Kicker.astro';
 import ChallengeCard from '../components/ChallengeCard.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import TerminalTab from '../components/TerminalTab.astro';
+import StoryDialog from '../components/StoryDialog.astro';
 import { challenges, home, seo } from '../content/en';
 import { accent } from '../lib/accents';
 
@@ -12,7 +14,7 @@ const { hero, proof, pillars, services, quiz } = home;
 const proofCards = proof.slugs.map((slug) => challenges.find((c) => c.slug === slug)!);
 ---
 
-<BaseLayout title={seo.home.title} description={seo.home.description} current="home">
+<BaseLayout title={seo.home.title} description={seo.home.description} current="home" terminalTab="none">
   <!-- 1. Hero -->
   <section class="hero">
     <div class="container hero__inner">
@@ -55,6 +57,9 @@ const proofCards = proof.slugs.map((slug) => challenges.find((c) => c.slug === s
       </ul>
     </div>
   </section>
+
+  <!-- Terminal tab: sits at the site-map level, then stays sticky while scrolling -->
+  <TerminalTab placement="flow" />
 
   <!-- 2. Site map -->
   <section class="sitemap">
@@ -132,7 +137,7 @@ const proofCards = proof.slugs.map((slug) => challenges.find((c) => c.slug === s
     </div>
   </section>
 
-  <!-- 6. Quiz (static markup, wired in Phase 3) -->
+  <!-- 6. Quiz (client-side only, nothing sent or stored) -->
   <section class="quiz" aria-labelledby="quiz-title" data-quiz>
     <div class="container quiz__inner">
       <div class="quiz__intro">
@@ -169,7 +174,13 @@ const proofCards = proof.slugs.map((slug) => challenges.find((c) => c.slug === s
 
   <!-- 7. Contact -->
   <ContactBlock number="06" />
+
+  <StoryDialog slugs={proof.slugs} />
 </BaseLayout>
+
+<script>
+  import '../scripts/quiz';
+</script>
 
 <style>
   /* ---------- Hero ---------- */

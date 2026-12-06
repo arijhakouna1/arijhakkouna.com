@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Kicker from '../../components/Kicker.astro';
 import ChallengeCard from '../../components/ChallengeCard.astro';
+import StoryDialog from '../../components/StoryDialog.astro';
 import { challenges, challengesPage, seo } from '../../content/en';
 import { accent } from '../../lib/accents';
 
@@ -43,6 +44,7 @@ const { changelog } = challengesPage;
       </ul>
     </div>
   </section>
+  <StoryDialog slugs={challenges.map((c) => c.slug)} withNav />
 </BaseLayout>
 
 <style>

@@ -1,0 +1,87 @@
+---
+// Story dialog (Home, /challenges, /experience). Stories are pre-rendered in inert <template>s and cloned on open.
+// Without JS, cards and "→ story" links simply navigate to /challenges/<slug> (full SSG page).
+import type { ChallengeSlug } from '../content/en';
+import { challenges, challengesPage } from '../content/en';
+import StoryWindow from './StoryWindow.astro';
+import StoryContent from './StoryContent.astro';
+
+interface Props {
+  slugs: readonly ChallengeSlug[];
+  /** "← Previous" / "Next challenge →" (only on /challenges) */
+  withNav?: boolean;
+}
+const { slugs, withNav = false } = Astro.props;
+const stories = slugs.map((slug) => challenges.find((c) => c.slug === slug)!);
+const l = challengesPage.labels;
+---
+
+<dialog class="story-dialog" aria-labelledby="story-dialog-title" data-story-dialog data-nav={withNav ? 'true' : 'false'}>
+  <div class="story-dialog__slot" data-story-slot></div>
+</dialog>
+
+{
+  stories.map((story) => (
+    <template data-story-template={story.slug} data-title={story.title}>
+      <StoryWindow slug={story.slug}>
+        <StoryContent challenge={story} headingLevel="h2" instance="-dlg">
+          {withNav && (
+            <button slot="prev" type="button" class="btn btn--ghost btn--sm" data-story-step="-1">
+              {l.previous}
+            </button>
+          )}
+          {withNav && (
+            <button slot="next" type="button" class="btn btn--ghost btn--sm" data-story-step="1">
+              {l.next}
+            </button>
+          )}
+        </StoryContent>
+      </StoryWindow>
+    </template>
+  ))
+}
+
+<script>
+  import '../scripts/story-dialog';
+</script>
+
+<style>
+  .story-dialog {
+    width: 80vw;
+    max-width: 1240px;
+    max-height: calc(100vh - 100px);
+    margin: 60px auto auto;
+    padding: 0;
+    border: none;
+    border-radius: 22px;
+    background: transparent;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 30px 80px rgba(30, 59, 40, 0.25);
+  }
+  .story-dialog::backdrop {
+    background: rgba(30, 59, 40, 0.35);
+  }
+  /* Sticky header bar inside the scrolling dialog */
+  .story-dialog :global(.window__bar) {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  @media (max-width: 767px) {
+    .story-dialog {
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .story-dialog :global(.window) {
+      border: none;
+      border-radius: 0;
+      min-height: 100%;
+    }
+  }
+</style>
