@@ -45,6 +45,8 @@ import { terminal, terminalA11y, TERMINAL_MAX_INPUT } from '../content/en/termin
           data-terminal-input
         />
       </label>
+      <!-- Enter submits (implicit submission); explicit, hidden submit button for HTML validity (WCAG H32). -->
+      <button type="submit" hidden aria-label={terminalA11y.input}></button>
     </form>
   </div>
 </dialog>

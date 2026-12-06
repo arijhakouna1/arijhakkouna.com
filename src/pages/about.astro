@@ -16,7 +16,7 @@ const [termPrompt, ...termWords] = terminalTeaser.button.split(' ');
       <StageBar current="about" />
       <div class="intro__row">
         <div class="intro__photo">
-          <ArchPhoto backdrop="blush" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 80vw, 420px" />
+          <ArchPhoto backdrop="blush" priority sizes="(max-width: 767px) 92vw, (max-width: 1023px) 80vw, 420px" />
         </div>
         <div class="intro__text">
           <p class="intro__hand hand">{about.handwritten}</p>
@@ -94,10 +94,10 @@ const [termPrompt, ...termWords] = terminalTeaser.button.split(' ');
             education.items.map((e) => (
               <li class="school">
                 <span class="school__period">{e.period}</span>
-                <span class="school__body">
+                <div class="school__body">
                   <h3 class="school__name">{e.school}</h3>
                   <span class="school__degree">{e.degree}</span>
-                </span>
+                </div>
               </li>
             ))
           }

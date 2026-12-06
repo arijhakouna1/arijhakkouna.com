@@ -35,7 +35,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
         <input type="hidden" name="from_name" value={contactDelivery.fromName} />
         <!-- Honeypot: invisible to people, bots tick it. -->
         <div class="form__hp" aria-hidden="true">
-          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+          <input type="checkbox" name="botcheck" tabindex="-1" />
         </div>
         <div class="form__row">
           <label class="field">
