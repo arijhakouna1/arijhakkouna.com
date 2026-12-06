@@ -13,7 +13,8 @@
     "check": "astro check && tsc --noEmit",
     "test": "playwright test",
     "test:screens": "playwright test tests/screens.spec.ts",
-    "astro": "astro"
+    "astro": "astro",
+    "brand:assets": "node scripts/generate-brand-assets.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

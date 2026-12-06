@@ -15,6 +15,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/arij-hakkouna-75455b1bb',
   github: 'https://github.com/arijhakouna1',
   photoAlt: 'Arij Hakkouna, DevOps engineer in Tunis',
+  // Social card (public/og.png, made by scripts/generate-brand-assets.mjs): alt text = what the image says.
+  ogImage: { path: '/og.png', width: 1200, height: 630, alt: 'Arij Hakkouna · DevOps Engineer · Tunis · Pink outside, Production inside' },
 } as const;
 
 export const ui = {
