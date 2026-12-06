@@ -8,3 +8,4 @@ export * from './experience';
 export * from './labs';
 export * from './about';
 export * from './contact';
+export * from './terminal';

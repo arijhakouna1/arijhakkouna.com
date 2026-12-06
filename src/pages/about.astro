@@ -56,7 +56,7 @@ const [termPrompt, ...termWords] = terminalTeaser.button.split(' ');
               <span class="teaser__hand hand">{terminalTeaser.handwritten}</span>
               <span class="teaser__line">{terminalTeaser.text}</span>
             </p>
-            <button type="button" class="teaser__btn" data-terminal-open>
+            <button type="button" class="teaser__btn" aria-haspopup="dialog" data-terminal-open hidden>
               <span class="teaser__prompt" aria-hidden="true">{termPrompt}</span>{termWords.join(' ')}
             </button>
           </div>
@@ -270,6 +270,9 @@ const [termPrompt, ...termWords] = terminalTeaser.button.split(' ');
     border-radius: 14px;
     padding: 14px 20px;
     cursor: pointer;
+  }
+  .teaser__btn[hidden] {
+    display: none;
   }
   .teaser__btn:hover {
     background: var(--forest-2);

@@ -1,0 +1,286 @@
+---
+// Arij's terminal: native modal <dialog> (focus trapped, Esc closes) + the mobile ">_" launcher.
+// Launchers stay hidden without JS (progressive enhancement: nothing breaks, the terminal simply isn't offered).
+import { terminal, terminalA11y, TERMINAL_MAX_INPUT } from '../content/en/terminal';
+---
+
+<dialog class="term" aria-label={terminalA11y.dialog} data-terminal>
+  <div class="term__bar">
+    <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="term__title">{terminal.windowTitle}</span>
+    <button type="button" class="term__close" aria-label={terminalA11y.close} data-terminal-close>
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+
+  <div class="term__chips">
+    <span class="term__chips-label">{terminal.chipsLabel}</span>
+    {
+      terminal.chips.map((c) => (
+        <button type="button" class="chip-cmd" data-terminal-cmd={c}>
+          {c}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="term__screen" data-terminal-screen>
+    <div class="term__out" aria-live="polite" data-terminal-out>
+      <div class="ln ln--welcome">{terminal.welcome[0]}</div>
+      <div class="ln ln--hint">{terminal.welcome[1]}</div>
+    </div>
+    <form class="term__line" data-terminal-form>
+      <label>
+        <span class="term__prompt" aria-hidden="true">{terminal.prompt.trimEnd()}</span>
+        <input
+          type="text"
+          name="command"
+          aria-label={terminalA11y.input}
+          placeholder={terminal.inputPlaceholder}
+          maxlength={TERMINAL_MAX_INPUT}
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="send"
+          data-terminal-input
+        />
+      </label>
+    </form>
+  </div>
+</dialog>
+
+<button type="button" class="term-fab" aria-label={terminalA11y.open} aria-haspopup="dialog" data-terminal-open hidden>
+  <span aria-hidden="true">&gt;_</span>
+</button>
+
+<script>
+  import '../scripts/terminal';
+</script>
+
+<style>
+  .term {
+    position: fixed;
+    inset: 150px 88px auto auto;
+    margin: 0;
+    padding: 0;
+    width: 80vw;
+    max-width: calc(100vw - 110px);
+    max-height: calc(100dvh - 170px);
+    display: none;
+    flex-direction: column;
+    background: #fbfdf8;
+    color: var(--forest);
+    border: 2px solid var(--forest);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(20, 43, 28, 0.18);
+  }
+  .term[open] {
+    display: flex;
+  }
+  .term::backdrop {
+    background: rgba(30, 59, 40, 0.12);
+  }
+  .term__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px 12px 16px;
+    background: var(--blush);
+    border-bottom: 1px solid #ebc3d1;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .dots span:nth-child(2) {
+    background: var(--pistachio);
+  }
+  .dots span:nth-child(3) {
+    background: var(--lavender);
+  }
+  .term__title {
+    flex: 1;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .term__close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--forest);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .term__close:hover {
+    background: var(--ballet);
+  }
+  .term__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    background: var(--ballet);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .term__chips-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sage);
+    margin-right: 4px;
+  }
+  .chip-cmd {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--white);
+    color: var(--forest);
+    border: 1.5px solid var(--pink);
+    border-radius: var(--radius-pill);
+    padding: 10px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip-cmd:hover {
+    background: var(--blush);
+  }
+  .term__screen {
+    padding: 24px 32px;
+    height: calc(12vh + 150px);
+    min-height: 246px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .term__out {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .term__out :global(.ln) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .term__out :global(.ln--welcome) {
+    color: var(--forest-2);
+  }
+  .term__out :global(.ln--hint) {
+    color: var(--sage);
+  }
+  .term__out :global(.ln--echo),
+  .term__out :global(.ln--error) {
+    color: var(--raspberry);
+  }
+  .term__out :global(.ln--link) {
+    color: var(--raspberry);
+    font-weight: 700;
+    text-decoration: underline;
+    align-self: flex-start;
+  }
+  .term__line label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--raspberry);
+  }
+  .term__line input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--forest);
+    font: inherit;
+    caret-color: var(--pink);
+    padding: 2px 4px;
+    border-radius: 6px;
+  }
+  .term__line input::placeholder {
+    color: var(--sage);
+  }
+  .term__line input:focus {
+    outline: none;
+  }
+  .term__line input:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+  }
+
+  .term-fab {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 3px solid var(--blush);
+    background: var(--terminal);
+    color: var(--slogan-pink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(20, 43, 28, 0.28);
+  }
+  .term-fab[hidden] {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .term-fab {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .term {
+      inset: 0;
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      border: none;
+      border-radius: 0;
+    }
+    .term__chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 14px;
+      scrollbar-width: thin;
+    }
+    .term__chips-label {
+      flex: 0 0 auto;
+    }
+    .chip-cmd {
+      flex: 0 0 auto;
+      font-size: 13px;
+      padding: 7px 12px;
+    }
+    .term__screen {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .term__line input {
+      font-size: 16px; /* avoids iOS zoom on focus */
+    }
+  }
+</style>

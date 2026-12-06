@@ -1,0 +1,102 @@
+---
+// Desktop / tablet launcher: vertical pink tab on the right edge.
+// placement "fixed": fixed at top 150px. "flow": placed in the page (Home, site-map level), sticky at 150px.
+import { terminal } from '../content/en/terminal';
+
+interface Props {
+  placement?: 'fixed' | 'flow';
+}
+const { placement = 'fixed' } = Astro.props;
+---
+
+<div class:list={['tab-wrap', `tab-wrap--${placement}`]}>
+  <button
+    type="button"
+    class="tab"
+    aria-haspopup="dialog"
+    data-terminal-open
+    data-label-closed={terminal.tabLabels.closed}
+    data-label-open={terminal.tabLabels.open}
+    hidden
+  >
+    <span class="tab__icon" aria-hidden="true">&gt;_</span>
+    <span class="tab__label" data-terminal-label>{terminal.tabLabels.closed}</span>
+    <span class="tab__star" aria-hidden="true">✦</span>
+  </button>
+</div>
+
+<style>
+  .tab-wrap--fixed {
+    position: fixed;
+    right: 0;
+    top: 150px;
+    z-index: 40;
+  }
+  .tab-wrap--flow {
+    position: sticky;
+    top: 150px;
+    height: 0;
+    z-index: 40;
+  }
+  .tab-wrap--flow .tab {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .tab {
+    width: 64px;
+    padding: 22px 0;
+    border: 2px solid var(--pink);
+    border-right: none;
+    border-radius: 20px 0 0 20px;
+    background: var(--window-bar);
+    color: var(--forest);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: -8px 12px 28px rgba(217, 116, 138, 0.28);
+    transition: transform var(--duration) var(--ease);
+  }
+  .tab[hidden] {
+    display: none;
+  }
+  .tab:hover {
+    transform: translateX(-4px);
+  }
+  .tab__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--terminal);
+    color: var(--slogan-pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .tab__label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+  .tab__star {
+    font-size: 14px;
+  }
+  @media (max-width: 767px) {
+    .tab-wrap {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab:hover {
+      transform: none;
+    }
+  }
+</style>

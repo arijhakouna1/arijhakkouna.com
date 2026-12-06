@@ -15,6 +15,8 @@ import NextStage from '../components/NextStage.astro';
 import BackToTop from '../components/BackToTop.astro';
 import SloganBand from '../components/SloganBand.astro';
 import Footer from '../components/Footer.astro';
+import TerminalDialog from '../components/TerminalDialog.astro';
+import TerminalTab from '../components/TerminalTab.astro';
 
 interface Props {
   title: string;
@@ -25,9 +27,11 @@ interface Props {
   stage?: StageKey;
   /** set false for pages that must not be indexed (404) */
   index?: boolean;
+  /** desktop terminal tab: "fixed" on the right edge, "none" when the page places its own (Home) */
+  terminalTab?: 'fixed' | 'none';
 }
 
-const { title, description, current, stage, index = true } = Astro.props;
+const { title, description, current, stage, index = true, terminalTab = 'fixed' } = Astro.props;
 const siteUrl = Astro.site ?? new URL(site.url);
 // build.format 'file' gives "/labs.html" or "/index.html": the public URL is "/labs" or "/".
 const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/');
@@ -78,6 +82,8 @@ const personLdJson = JSON.stringify(personLd).replace(/</g, '\\u003c');
     <meta name="twitter:description" content={description} />
 
     <script type="application/ld+json" set:html={personLdJson} />
+    <!-- Marks JS as available before first paint (enables reveal animations only when they can run). -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <div id="top" class="page">
@@ -93,6 +99,8 @@ const personLdJson = JSON.stringify(personLd).replace(/</g, '\\u003c');
       <SloganBand />
       <Footer />
     </div>
+    {terminalTab === 'fixed' && <TerminalTab placement="fixed" />}
+    <TerminalDialog />
   </body>
 </html>
 
