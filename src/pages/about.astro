@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTop from '../components/PageTop.astro';
+import { about, seo } from '../content/en';
+---
+
+<BaseLayout title={seo.about.title} description={seo.about.description} current="about" stage="about">
+  <PageTop stage="about" title={about.title} />
+</BaseLayout>

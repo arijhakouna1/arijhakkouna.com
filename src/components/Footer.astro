@@ -1,0 +1,79 @@
+---
+import { a11y, footer } from '../content/en';
+import Logo from './Logo.astro';
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <Logo tone="dark" />
+      <p class="footer__text">
+        <span>{footer.copyright}</span>
+        <span class="footer__status"><span class="status-dot" aria-hidden="true">●</span> {footer.status}</span>
+      </p>
+    </div>
+    <nav aria-label={a11y.footerLinks}>
+      <ul role="list" class="footer__links">
+        {
+          footer.links.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--forest);
+    color: var(--white);
+  }
+  .footer__inner {
+    padding-top: 36px;
+    padding-bottom: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .footer__status {
+    font-size: 13px;
+    color: var(--pistachio);
+  }
+  .status-dot {
+    color: var(--status-green);
+  }
+  .footer__links {
+    display: flex;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .footer__links a {
+    color: var(--blush);
+  }
+  .footer__links a:hover {
+    color: var(--white);
+  }
+  .footer :focus-visible {
+    outline-color: var(--blush);
+  }
+</style>

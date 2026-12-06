@@ -1,0 +1,57 @@
+---
+// Logo lock-ups from reference/brand: "AH" mark (+ optional "SERVICES" word) and the name block.
+import { site } from '../content/en';
+
+interface Props {
+  /** light = for white backgrounds, dark = for forest backgrounds */
+  tone?: 'light' | 'dark';
+  /** show the small "SERVICES" word under the mark */
+  withWord?: boolean;
+  /** mark width in px (height follows the 130:100 ratio) */
+  size?: number;
+}
+
+const { tone = 'light', withWord = true, size = 54 } = Astro.props;
+const stroke = tone === 'light' ? 'var(--forest)' : 'var(--white)';
+const height = Math.round((size * 42) / 54);
+---
+
+<span class:list={['brand', `brand--${tone}`]} role="img" aria-label={site.brand}>
+  <svg
+    aria-hidden="true"
+    width={size}
+    height={height}
+    viewBox="0 0 130 100"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M14 88 L46 12 L66 12 L66 88" stroke={stroke} stroke-width="12"></path>
+    <path d="M30 58 L106 58" stroke="var(--pink)" stroke-width="12"></path>
+    <path d="M106 12 L106 88" stroke={stroke} stroke-width="12"></path>
+  </svg>
+  {withWord && <span class="brand__word" aria-hidden="true">{site.brandWord}</span>}
+</span>
+
+<style>
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex: 0 0 auto;
+  }
+  .brand__word {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    padding-left: 4px;
+    line-height: 1.2;
+  }
+  .brand--light .brand__word {
+    color: var(--forest-2);
+  }
+  .brand--dark .brand__word {
+    color: var(--pistachio);
+  }
+</style>

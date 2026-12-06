@@ -1,0 +1,158 @@
+---
+// Stage bar for inner pages.
+// Desktop/tablet: 6 dots on a pink line, active dot bigger, done dots filled.
+// Mobile: "STEP 04 / 06 · LABS" + 6 segments.
+import type { StageKey } from '../content/types';
+import { a11y, stageBar, stages } from '../content/en';
+
+interface Props {
+  current: StageKey;
+}
+const { current } = Astro.props;
+const activeIndex = stages.findIndex((s) => s.key === current);
+const active = stages[activeIndex];
+const state = (i: number) => (i < activeIndex ? 'done' : i === activeIndex ? 'active' : 'todo');
+---
+
+<div class="stages">
+  <nav class="stages__desktop" aria-label={a11y.stages}>
+  <ol role="list">
+    {
+      stages.map((s, i) => (
+        <li class={`stage stage--${state(i)}`}>
+          <a href={s.href} aria-current={i === activeIndex ? 'step' : undefined}>
+            <span class="stage__dotbox" aria-hidden="true"><span class="stage__dot" /></span>
+            <span class="stage__num">{s.number}</span>
+            <span class="stage__label">{s.label}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  </nav>
+
+  {
+    active && (
+      <div class="stages__mobile">
+        <p class="stages__step">
+          {stageBar.stepWord} {active.number} / {stageBar.total} · {active.label}
+        </p>
+        <div class="stages__segments" aria-hidden="true">
+          {stages.map((_, i) => (
+            <span class:list={['seg', { 'seg--on': i <= activeIndex }]} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  /* ---------- desktop / tablet ---------- */
+  .stages__desktop ol {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    max-width: 860px;
+    margin: 0;
+    padding: 0;
+  }
+  .stages__desktop ol::before {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 12px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--pink);
+  }
+  .stage {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+  }
+  .stage a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--forest);
+    border-radius: var(--radius-control);
+    padding-bottom: 2px;
+  }
+  .stage__dotbox {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage__dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid var(--pink);
+    background: var(--white);
+    transition: transform var(--duration) var(--ease);
+  }
+  .stage--done .stage__dot {
+    background: var(--pink);
+  }
+  .stage--active .stage__dot {
+    width: 28px;
+    height: 28px;
+    background: var(--pink);
+  }
+  .stage a:hover .stage__dot {
+    transform: scale(1.15);
+  }
+  .stage__num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--raspberry);
+  }
+  .stage__label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .stage--active .stage__label {
+    font-weight: 700;
+  }
+
+  /* ---------- mobile ---------- */
+  .stages__mobile {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stages__step {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--raspberry);
+  }
+  .stages__segments {
+    display: flex;
+    gap: 4px;
+  }
+  .seg {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--track);
+  }
+  .seg--on {
+    background: var(--pink);
+  }
+
+  @media (max-width: 767px) {
+    .stages__desktop {
+      display: none;
+    }
+    .stages__mobile {
+      display: flex;
+    }
+  }
+</style>

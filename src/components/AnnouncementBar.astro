@@ -1,0 +1,43 @@
+---
+import { announcement } from '../content/en';
+---
+
+<div class="announce">
+  <span class="announce__hi hand">{announcement.highlight}</span><span class="announce__middle"
+    >{' · '}{announcement.middle}</span
+  >{' · '}<a href={announcement.cta.href}>{announcement.cta.label}</a>
+</div>
+
+<style>
+  .announce {
+    background: var(--blush);
+    color: var(--forest);
+    font-size: 14px;
+    text-align: center;
+    padding: 9px 16px;
+    line-height: 1.5;
+  }
+  .announce__hi {
+    font-size: 19px;
+  }
+  a {
+    font-weight: 700;
+    color: var(--forest);
+  }
+  a:hover {
+    color: var(--raspberry);
+  }
+  @media (max-width: 767px) {
+    .announce {
+      font-size: 14px;
+      padding: 8px 12px;
+    }
+    .announce__hi {
+      font-size: 17px;
+    }
+    /* mobile text: "✦ available now · let's talk →" */
+    .announce__middle {
+      display: none;
+    }
+  }
+</style>

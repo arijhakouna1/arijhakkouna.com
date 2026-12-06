@@ -1,0 +1,138 @@
+---
+// Mobile header (≤ 767 px): logo + name, then a horizontally scrollable row of pills
+// (the 6 pages + dark "Let's talk" pill). The active pill is scrolled into view.
+import type { PageKey } from '../content/types';
+import { a11y, nav, site } from '../content/en';
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  current: PageKey | null;
+}
+const { current } = Astro.props;
+const pages = [...nav.items, nav.contact];
+---
+
+<header class="mheader">
+  <div class="mheader__top">
+    <a class="identity" href={nav.home.href}>
+      <Logo withWord={false} size={36} />
+      <span class="identity__text">
+        <span class="identity__name">{site.name}</span>
+        <span class="identity__role">{site.role}</span>
+      </span>
+    </a>
+    <LangSwitch variant="mobile" />
+  </div>
+  <nav class="mnav" aria-label={a11y.mainNav} data-mnav>
+    <ul role="list">
+      {
+        pages.map((item) => (
+          <li>
+            <a class="pill" href={item.href} aria-current={current === item.key ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a class="pill pill--cta" href={nav.cta.href}>{nav.cta.label}</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Bring the active pill into view inside the horizontal scroller (no page scroll).
+  const scroller = document.querySelector<HTMLElement>('[data-mnav]');
+  const active = scroller?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (scroller && active) {
+    const left = active.offsetLeft - (scroller.clientWidth - active.offsetWidth) / 2;
+    scroller.scrollLeft = Math.max(0, left);
+  }
+</script>
+
+<style>
+  .mheader {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--white);
+    border-bottom: 3px solid var(--pink);
+  }
+  @media (max-width: 767px) {
+    .mheader {
+      display: block;
+    }
+  }
+  .mheader__top {
+    padding: 10px var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--forest);
+  }
+  .identity__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .identity__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .identity__role {
+    font-size: 12px;
+    color: var(--forest-2);
+  }
+  .mnav {
+    position: relative;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 10px;
+  }
+  .mnav::-webkit-scrollbar {
+    display: none;
+  }
+  .mnav ul {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 4px var(--gutter);
+    width: max-content;
+  }
+  .pill {
+    display: inline-block;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--forest);
+    padding: 7px 13px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    border: 1px solid var(--line-soft);
+  }
+  .pill[aria-current='page'] {
+    background: var(--blush);
+    border-color: var(--blush);
+    font-weight: 700;
+  }
+  .pill--cta {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--white);
+    font-weight: 700;
+    padding-inline: 14px;
+  }
+  .pill--cta:hover {
+    color: var(--white);
+  }
+</style>

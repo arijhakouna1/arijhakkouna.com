@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { notFound } from '../content/en';
+---
+
+<BaseLayout title={notFound.text} description={notFound.text} current={null} index={false}>
+  <section class="nf">
+    <div class="container nf__inner">
+      <h1>{notFound.text}</h1>
+      <a class="btn" href={notFound.button.href}>{notFound.button.label}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf__inner {
+    padding-top: 72px;
+    padding-bottom: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  h1 {
+    font-size: 48px;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    max-width: 18ch;
+  }
+  .btn {
+    text-decoration: none;
+    background: var(--forest);
+    color: var(--white);
+    padding: 16px 26px;
+    border-radius: 14px;
+    font-weight: 600;
+  }
+  .btn:hover {
+    background: var(--forest-2);
+    color: var(--white);
+  }
+  @media (max-width: 767px) {
+    h1 {
+      font-size: 32px;
+    }
+  }
+</style>

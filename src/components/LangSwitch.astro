@@ -1,0 +1,28 @@
+---
+// EN/FR switch: present in the code, rendered only when SHOW_LANG_SWITCH is true (false in V1).
+import { SHOW_LANG_SWITCH } from '../config';
+import { ui } from '../content/en';
+
+interface Props {
+  variant?: 'desktop' | 'mobile';
+}
+const { variant = 'desktop' } = Astro.props;
+---
+
+{SHOW_LANG_SWITCH && <span class:list={['lang', `lang--${variant}`]}>{ui.langSwitch}</span>}
+
+<style>
+  .lang {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sage);
+    padding: 0 10px;
+  }
+  .lang--mobile {
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 6px 10px;
+  }
+</style>

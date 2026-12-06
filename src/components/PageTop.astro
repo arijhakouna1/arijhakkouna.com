@@ -1,0 +1,40 @@
+---
+// Phase 1 placeholder for the top of an inner page: stage bar + H1.
+// The full page heroes (kicker, intro, sections) arrive in Phase 2.
+import type { StageKey } from '../content/types';
+import StageBar from './StageBar.astro';
+
+interface Props {
+  stage: StageKey;
+  title: string;
+}
+const { stage, title } = Astro.props;
+---
+
+<section class="top">
+  <div class="container top__inner">
+    <StageBar current={stage} />
+    <h1>{title}</h1>
+  </div>
+</section>
+
+<style>
+  .top__inner {
+    padding-top: 40px;
+    padding-bottom: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  h1 {
+    font-size: 58px;
+    line-height: 1.02;
+    letter-spacing: -2px;
+  }
+  @media (max-width: 767px) {
+    h1 {
+      font-size: 34px;
+      letter-spacing: -1px;
+    }
+  }
+</style>

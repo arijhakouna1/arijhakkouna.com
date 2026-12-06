@@ -1,0 +1,48 @@
+---
+import { slogan } from '../content/en';
+---
+
+<section class="slogan">
+  <p class="container">
+    <span class="pink">{slogan.pink}</span>
+    <span class="green">{slogan.green}</span>
+  </p>
+</section>
+
+<style>
+  .slogan {
+    background: var(--forest);
+    border-bottom: 1px solid var(--forest-2);
+  }
+  .container {
+    padding-top: 56px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+  .pink {
+    color: var(--slogan-pink);
+  }
+  .green {
+    color: var(--pistachio);
+  }
+  @media (max-width: 1023px) {
+    .container {
+      font-size: 52px;
+    }
+  }
+  @media (max-width: 767px) {
+    .container {
+      padding-top: 40px;
+      font-size: 37px;
+      letter-spacing: -1px;
+    }
+  }
+</style>

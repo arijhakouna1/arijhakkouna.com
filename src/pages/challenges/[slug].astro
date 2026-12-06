@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTop from '../../components/PageTop.astro';
+import { challenges, challengeSeo, type Challenge } from '../../content/en';
+
+export const getStaticPaths = (() =>
+  challenges.map((challenge) => ({ params: { slug: challenge.slug }, props: { challenge } }))) satisfies GetStaticPaths;
+
+interface Props {
+  challenge: Challenge;
+}
+const { challenge } = Astro.props;
+const meta = challengeSeo(challenge.title, challenge.problem);
+---
+
+<BaseLayout title={meta.title} description={meta.description} current="challenges" stage="challenges">
+  <PageTop stage="challenges" title={challenge.title} />
+</BaseLayout>
