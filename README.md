@@ -69,9 +69,14 @@ Allowed third parties: Web3Forms (`api.web3forms.com`, form) and Cloudflare Web 
 
 ## Environment
 
-| Name | Where | Notes |
-|---|---|---|
-| `PUBLIC_WEB3FORMS_ACCESS_KEY` | Cloudflare Pages build env | Web3Forms access key, public by design. Without it the form shows the error message. |
+| Name | Kind | Where | Notes |
+|---|---|---|---|
+| `PUBLIC_WEB3FORMS_ACCESS_KEY` | variable | GitHub Environments `preview` and `production` | Web3Forms access key, public by design (it is in the HTML). Without it the form shows the error message. |
+| `CLOUDFLARE_API_TOKEN` | secret | GitHub Environments `preview` and `production` | Custom token: Account → Cloudflare Pages → Edit, this account only. |
+| `CLOUDFLARE_ACCOUNT_ID` | secret | GitHub Environments `preview` and `production` | Cloudflare account ID. |
+
+The site is built in GitHub Actions and uploaded to Cloudflare Pages (Direct Upload): Cloudflare does not build it.
+For a local build with a working form, put the key in `.env` (git-ignored), see `.env.example`.
 
 Cloudflare Web Analytics is enabled in the Cloudflare dashboard (automatic setup for Pages): no token in this repo.
 
@@ -87,6 +92,7 @@ src/
   styles/            tokens.css (design tokens), global.css, fonts.css
   config.ts          SHOW_LANG_SWITCH = false (EN/FR switch hidden in V1)
 public/              favicons, og.png, robots.txt, _headers
+.github/             CI, deploy, Dependabot, CODEOWNERS, PR template
 scripts/             generate-brand-assets.mjs
 tests/               Playwright + axe-core
 reference/           mockups, diagrams, terminal spec, logo (inputs, not shipped)
@@ -99,5 +105,13 @@ No direct commits to `main` or `develop`. Conventional commits (`feat:`, `fix:`,
 
 ## Deploy
 
-Cloudflare Pages project `arijhakkouna`, deployed by GitHub Actions. Set up in Phase 6 (`DEPLOY.md`).
-Secrets are stored in GitHub (Settings → Environments) and Cloudflare only, never in this repository.
+Cloudflare Pages project `arijhakkouna`, deployed by GitHub Actions (`.github/workflows/`):
+
+| Workflow | When | What |
+|---|---|---|
+| `ci.yml` | pull request into `develop` or `main` | jobs `quality` (check, build + content check, HTML, links, `npm audit`), `e2e` (Playwright + axe), `lighthouse`, `secret-scan` (gitleaks, full history) |
+| `deploy.yml` | push to `develop` | preview deploy, environment `preview` |
+| `deploy.yml` | push to `main` | production deploy, environment `production`, waits for Arij's approval |
+
+Every account step (Cloudflare, GitHub, domain, Search Console) is in [DEPLOY.md](DEPLOY.md).
+Secrets are stored in GitHub (Settings → Environments) only, never in this repository.
