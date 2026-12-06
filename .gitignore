@@ -1,0 +1,29 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# tests
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# logs
+npm-debug.log*
+
+# environment variables and secrets: never committed
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
