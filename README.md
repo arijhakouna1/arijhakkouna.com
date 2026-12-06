@@ -30,13 +30,21 @@ npm run preview   # serve dist/ locally
 ## Test
 
 ```bash
-npx playwright install chromium   # once: downloads the test browser into your user cache
-npm test                          # 390×844, 768×1024 and 1440×900
+npx playwright install chromium webkit   # once: test browsers, downloaded into your user cache
+npm test                 # Playwright: Chromium + WebKit × 390×844, 768×1024, 1440×900
+npm run check:html       # html-validate on dist/ (config: .htmlvalidate.json)
+npm run check:links      # internal links + anchors, external links (LinkedIn blocks robots: warning only)
+npm run lighthouse       # Lighthouse CI, mobile, 3 runs per page, CLAUDE.md §5 thresholds
+npm run audit            # everything above, in order (check, build, html, links, tests, Lighthouse)
 ```
 
-The suite builds the site, then checks every route at the three viewports: one `<h1>`, no horizontal
+`npm run build` also runs `scripts/check-content.mjs`: the build fails if `dist/` contains `PFE`,
+`GitLab CI`, `Lorem`, `TODO`, `undefined`, `NaN` or `[object Object]`.
+Lighthouse reports are written to `.lighthouseci/reports/` (git-ignored, never uploaded).
+
+The suite builds the site, then checks every route at the three viewports, in Chromium and WebKit: one `<h1>`, no horizontal
 scroll, skip link first in the tab order, zero serious/critical axe-core violations, no console errors.
-Screenshots are written to `test-results/screens/<viewport>/<page>.png` (git-ignored).
+Screenshots are written to `test-results/screens/<browser>-<width>/<page>.png` (git-ignored).
 Other suites: interactions (story dialog, terminal, quiz, form with a mocked Web3Forms), SEO (meta,
 canonical, social card, heading order, sitemap, robots) and security headers: `tests/headers.spec.ts`
 applies `public/_headers` to the preview server and fails on any CSP violation.
