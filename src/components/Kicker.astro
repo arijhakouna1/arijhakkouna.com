@@ -1,0 +1,59 @@
+---
+// Section kicker: pink dot + line, small number, handwritten label. E.g. "02 · real work, told honestly".
+interface Props {
+  number: string;
+  text: string;
+  /** heading level when the kicker is the section title; omit for a plain line */
+  as?: 'h2' | 'h3' | 'p';
+  id?: string;
+}
+const { number, text, as: Tag = 'p', id } = Astro.props;
+---
+
+<Tag class="kicker" id={id}>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="line" aria-hidden="true"></span>
+  <span class="num">{number}</span>
+  <span class="text hand">{text}</span>
+</Tag>
+
+<style>
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .dot {
+    flex: 0 0 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .line {
+    flex: 0 0 44px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--pink);
+  }
+  .num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--raspberry);
+  }
+  .text {
+    font-size: 26px;
+    color: var(--raspberry);
+  }
+  @media (max-width: 767px) {
+    .text {
+      font-size: 22px;
+    }
+    .line {
+      flex-basis: 32px;
+    }
+  }
+</style>

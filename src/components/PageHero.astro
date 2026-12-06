@@ -1,0 +1,67 @@
+---
+// Top of an inner page: stage bar, handwritten kicker, H1, intro. Extra content goes in the default slot.
+import type { StageKey } from '../content/types';
+import StageBar from './StageBar.astro';
+
+interface Props {
+  stage: StageKey;
+  kicker?: string;
+  title?: string;
+}
+const { stage, kicker, title } = Astro.props;
+const hasIntro = Astro.slots.has('intro');
+---
+
+<section class="hero">
+  <div class="container hero__inner">
+    <StageBar current={stage} />
+    {kicker && <p class="hero__kicker hand">{kicker}</p>}
+    {title && <h1>{title}</h1>}
+    {
+      hasIntro && (
+        <p class="hero__intro">
+          <slot name="intro" />
+        </p>
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  .hero__inner {
+    padding-top: 40px;
+    padding-bottom: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .hero__kicker {
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--raspberry);
+  }
+  h1 {
+    font-size: 58px;
+    line-height: 1.02;
+    letter-spacing: -2px;
+  }
+  .hero__intro {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--sage);
+    max-width: 780px;
+  }
+  @media (max-width: 767px) {
+    .hero__kicker {
+      font-size: 24px;
+    }
+    h1 {
+      font-size: 34px;
+      letter-spacing: -1px;
+    }
+    .hero__intro {
+      font-size: 17px;
+    }
+  }
+</style>

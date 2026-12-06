@@ -1,0 +1,211 @@
+---
+// Story body, shared by the /challenges/<slug> page (H1) and the story dialog (H2, Phase 3).
+import type { Challenge } from '../content/en';
+import { challenges, challengesPage } from '../content/en';
+import { accent } from '../lib/accents';
+import Diagram from './Diagram.astro';
+
+interface Props {
+  challenge: Challenge;
+  headingLevel?: 'h1' | 'h2';
+  /** suffix for diagram ids when the story is rendered twice on a page */
+  instance?: string;
+}
+const { challenge, headingLevel = 'h1', instance = '' } = Astro.props;
+const Title = headingLevel;
+const Sub = headingLevel === 'h1' ? 'h2' : 'h3';
+const index = challenges.findIndex((c) => c.slug === challenge.slug);
+const l = challengesPage.labels;
+---
+
+<div class="story">
+  <p class="story__meta">
+    <span class="story__theme">{challenge.number} · {challenge.theme}</span>
+    <span class="story__badge" style={`background:${accent(index)}`}>{challenge.badge}</span>
+  </p>
+  <Title class="story__title">{challenge.title}</Title>
+
+  <p class="story__pills">
+    <span class="pill pill--problem"><strong>{l.problem}</strong> {challenge.summary.problem}</span>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span class="pill pill--fix"><strong>{l.fix}</strong> {challenge.summary.fix}</span>
+    <span class="arrow" aria-hidden="true">→</span>
+    <span class="pill pill--result"><strong>{l.result}</strong> {challenge.summary.result}</span>
+  </p>
+
+  <div class="story__body">
+    <Sub class="story__h">{l.problem}</Sub>
+    <p class="story__p">{challenge.problem}</p>
+
+    <Sub class="story__h">{l.whatIDid}</Sub>
+    <ul class="story__list">
+      {challenge.whatIDid.map((item) => <li>{item}</li>)}
+    </ul>
+
+    {
+      challenge.fix && (
+        <>
+          <Sub class="story__h">{l.fix}</Sub>
+          <p class="story__p">{challenge.fix}</p>
+        </>
+      )
+    }
+
+    <div class="story__result">
+      <Sub class="story__result-label hand">{l.resultHandwritten}</Sub>
+      <p class="story__result-text">{challenge.result}</p>
+    </div>
+
+    <div class="story__stack">
+      <Sub class="story__stack-label">{l.stack}</Sub>
+      <ul class="chip-list" role="list">
+        {challenge.stack.map((tech) => <li class="chip">{tech}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <Diagram slug={challenge.slug} instance={instance} />
+
+  <div class="story__actions">
+    <slot name="prev" />
+    <a class="btn btn--primary btn--sm story__cta" href="/contact">{l.cta}</a>
+    <slot name="next" />
+  </div>
+</div>
+
+<style>
+  .story {
+    padding: 26px 30px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .story__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .story__theme {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--raspberry);
+  }
+  .story__badge {
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .story__title {
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+  .story__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 14px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--white);
+  }
+  .pill--fix {
+    background: var(--lavender);
+  }
+  .pill--result {
+    background: var(--pistachio);
+  }
+  .arrow {
+    color: var(--raspberry);
+    font-weight: 800;
+  }
+  .story__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 900px;
+  }
+  .story__h {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .story__p,
+  .story__list li {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .story__list {
+    margin: 0;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .story__result {
+    background: var(--forest);
+    color: var(--white);
+    border-radius: 18px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .story__result-label {
+    font-family: var(--font-hand);
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--blush);
+  }
+  .story__result-text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .story__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .story__stack-label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    margin-right: 4px;
+    letter-spacing: 0;
+  }
+  .story__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 18px;
+  }
+  .story__actions:not(:has(> :nth-child(2))) {
+    justify-content: center;
+  }
+  @media (max-width: 767px) {
+    .story {
+      padding: 20px 18px 24px;
+    }
+    .story__title {
+      font-size: 27px;
+    }
+  }
+</style>

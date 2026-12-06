@@ -1,0 +1,101 @@
+---
+// Window chrome around a story: three dots, path "~/challenges/<slug>" and the ✕ control.
+// On the standalone page ✕ is a link back to /challenges; in the dialog (Phase 3) it closes the dialog.
+import type { ChallengeSlug } from '../content/en';
+import { a11y, challengesPage } from '../content/en';
+
+interface Props {
+  slug: ChallengeSlug;
+  /** link target for ✕ (standalone page). Omit to render a <button> (dialog). */
+  closeHref?: string;
+}
+const { slug, closeHref } = Astro.props;
+const l = challengesPage.labels;
+---
+
+<div class="window">
+  <div class="window__bar">
+    <span class="window__left">
+      <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="window__path">{l.pathPrefix}{slug}</span>
+    </span>
+    {
+      closeHref ? (
+        <a class="window__close" href={closeHref} aria-label={a11y.close}>
+          <span aria-hidden="true">{l.close}</span>
+        </a>
+      ) : (
+        <button class="window__close" type="button" aria-label={a11y.close} data-dialog-close>
+          <span aria-hidden="true">{l.close}</span>
+        </button>
+      )
+    }
+  </div>
+  <slot />
+</div>
+
+<style>
+  .window {
+    background: var(--ballet);
+    border: 1.5px solid var(--pink);
+    border-radius: 22px;
+    overflow: clip;
+  }
+  .window__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--window-bar);
+    border-bottom: 1.5px solid var(--pink);
+    padding: 12px 18px;
+  }
+  .window__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .dots span:nth-child(2) {
+    background: var(--nude);
+  }
+  .dots span:nth-child(3) {
+    background: var(--pistachio);
+  }
+  .window__path {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--raspberry);
+    overflow-wrap: anywhere;
+  }
+  .window__close {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--pink);
+    background: var(--white);
+    color: var(--raspberry);
+    font-weight: 800;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .window__close:hover {
+    background: var(--blush);
+    color: var(--raspberry);
+  }
+</style>

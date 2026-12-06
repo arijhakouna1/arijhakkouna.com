@@ -1,0 +1,79 @@
+---
+// Inline SVG diagram from reference/diagrams, used as is (never redrawn, never rasterised).
+// Desktop file from 768 px up, mobile file below. The hidden one is display:none, so it is not read twice.
+// Both files share the same marker id (e.g. "mig-ar"): ids are suffixed per instance so the visible
+// diagram never points at a marker inside a hidden <svg>.
+import type { ChallengeSlug } from '../content/en';
+import { challengesPage } from '../content/en';
+
+interface Props {
+  slug: ChallengeSlug;
+  /** extra suffix when the same diagram can appear twice on one page (e.g. page + dialog) */
+  instance?: string;
+}
+const { slug, instance = '' } = Astro.props;
+
+const files = import.meta.glob<string>('../../reference/diagrams/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+const load = (variant: 'desktop' | 'mobile'): string => {
+  const raw = files[`../../reference/diagrams/${slug}-${variant}.svg`];
+  if (!raw) throw new Error(`Missing diagram: ${slug}-${variant}.svg`);
+  const suffix = `-${variant === 'desktop' ? 'd' : 'm'}${instance}`;
+  const ids = [...raw.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1] as string);
+  return ids.reduce(
+    (svg, id) => svg.replaceAll(`id="${id}"`, `id="${id}${suffix}"`).replaceAll(`url(#${id})`, `url(#${id}${suffix})`),
+    raw,
+  );
+};
+
+// Trusted, static files from the repository (never user input).
+const desktop = load('desktop');
+const mobile = load('mobile');
+---
+
+<figure class="diagram">
+  <div class="diagram__desktop" set:html={desktop} />
+  <div class="diagram__mobile" set:html={mobile} />
+  <figcaption>{challengesPage.diagramCaption}</figcaption>
+</figure>
+
+<style>
+  .diagram {
+    background: var(--white);
+    border-radius: var(--radius-card-sm);
+    padding: 22px;
+    margin: 0;
+  }
+  .diagram :global(svg) {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    margin-inline: auto;
+  }
+  .diagram__mobile {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .diagram {
+      padding: 14px;
+    }
+    .diagram__desktop {
+      display: none;
+    }
+    .diagram__mobile {
+      display: block;
+    }
+  }
+  figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--sage);
+  }
+</style>

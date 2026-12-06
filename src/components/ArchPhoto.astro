@@ -1,0 +1,66 @@
+---
+// Arij's photo in the arch frame (the only photo allowed on the site). Stickers/badges go in the slot.
+import { Picture } from 'astro:assets';
+import photo from '../assets/arij-hakkouna.jpeg';
+import { site } from '../content/en';
+
+interface Props {
+  /** colour of the arch shape behind the photo */
+  backdrop?: 'pistachio' | 'blush';
+  /** true for the hero (above the fold): eager load + high priority */
+  priority?: boolean;
+  /** CSS sizes hint for responsive images */
+  sizes?: string;
+}
+const { backdrop = 'pistachio', priority = false, sizes = '(max-width: 767px) 92vw, 420px' } = Astro.props;
+---
+
+<div class="arch" style={`--arch-bg: var(--${backdrop})`}>
+  <span class="arch__bg" aria-hidden="true"></span>
+  <div class="arch__frame">
+    <Picture
+      src={photo}
+      alt={site.photoAlt}
+      formats={['avif', 'webp']}
+      widths={[360, 540, 720, 865]}
+      sizes={sizes}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
+  </div>
+  <slot />
+</div>
+
+<style>
+  .arch {
+    position: relative;
+    padding: 16px 16px 30px;
+    min-width: 0;
+  }
+  .arch__bg {
+    position: absolute;
+    left: 0;
+    top: 36px;
+    right: 26px;
+    bottom: 0;
+    border-radius: 200px 200px 32px 32px;
+    background: var(--arch-bg);
+  }
+  .arch__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 200px 200px 28px 28px;
+    overflow: hidden;
+    border: 6px solid var(--white);
+    box-shadow: var(--shadow-card);
+    background: var(--ballet);
+  }
+  .arch__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    display: block;
+  }
+</style>

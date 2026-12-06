@@ -1,0 +1,95 @@
+---
+// One card component everywhere (Home: 01–03, /challenges: all 5).
+// The whole card is one link to /challenges/<slug>; no nested interactive element.
+import type { Challenge } from '../content/en';
+import { ui } from '../content/en';
+import { accent } from '../lib/accents';
+
+interface Props {
+  challenge: Challenge;
+  index: number;
+  headingLevel?: 'h2' | 'h3';
+}
+const { challenge, index, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<a class="card" href={`/challenges/${challenge.slug}`} data-story={challenge.slug}>
+  <span class="card__meta">
+    <span class="card__theme">{challenge.number} · {challenge.theme}</span>
+    <span class="card__badge" style={`background:${accent(index)}`}>{challenge.badge}</span>
+  </span>
+  <H class="card__title">{challenge.title}</H>
+  <span class="card__text">{challenge.problem}</span>
+  <span class="card__more">{ui.readMore}</span>
+</a>
+
+<style>
+  .card {
+    height: 100%;
+    text-decoration: none;
+    color: var(--forest);
+    background: var(--white);
+    border-radius: var(--radius-card);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--duration) var(--ease);
+  }
+  .card:hover {
+    color: var(--forest);
+    transform: translateY(-3px);
+  }
+  .card:hover .card__more {
+    text-decoration: underline;
+  }
+  .card__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card__theme {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--raspberry);
+  }
+  .card__badge {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .card__title {
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+  .card__text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--sage);
+  }
+  .card__more {
+    margin-top: auto;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--raspberry);
+  }
+  @media (max-width: 767px) {
+    .card {
+      padding: 22px;
+    }
+    .card__title {
+      font-size: 22px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>
