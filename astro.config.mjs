@@ -17,6 +17,9 @@ export default defineConfig({
     build: {
       // CSP has script-src 'self': never inline processed <script>s or assets as data: / inline code.
       assetsInlineLimit: 0,
+      // One shared stylesheet (≈ 13 KB gzipped) instead of 5–8 small render-blocking files per page:
+      // fewer round trips on mobile, cached once for every page.
+      cssCodeSplit: false,
     },
   },
   integrations: [
