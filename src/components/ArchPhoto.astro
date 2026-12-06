@@ -15,7 +15,7 @@ interface Props {
 const { backdrop = 'pistachio', priority = false, sizes = '(max-width: 767px) 92vw, 420px' } = Astro.props;
 ---
 
-<div class="arch" style={`--arch-bg: var(--${backdrop})`}>
+<div class:list={['arch', `arch--${backdrop}`]}>
   <span class="arch__bg" aria-hidden="true"></span>
   <div class="arch__frame">
     <Picture
@@ -45,7 +45,10 @@ const { backdrop = 'pistachio', priority = false, sizes = '(max-width: 767px) 92
     right: 26px;
     bottom: 0;
     border-radius: 200px 200px 32px 32px;
-    background: var(--arch-bg);
+    background: var(--pistachio);
+  }
+  .arch--blush .arch__bg {
+    background: var(--blush);
   }
   .arch__frame {
     position: relative;

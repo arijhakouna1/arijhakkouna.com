@@ -19,7 +19,7 @@ const state = (i: number) => (i < activeIndex ? 'done' : i === activeIndex ? 'ac
   <ol role="list">
     {
       stages.map((s, i) => (
-        <li class={`stage stage--${state(i)}`} style={`--i:${i}`}>
+        <li class={`stage stage--${state(i)}`}>
           <a href={s.href} aria-current={i === activeIndex ? 'step' : undefined}>
             <span class="stage__dotbox" aria-hidden="true"><span class="stage__dot" /></span>
             <span class="stage__num">{s.number}</span>

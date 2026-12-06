@@ -21,7 +21,7 @@ const methods = skills.levels[4]!;
         {
           groups.map((g, i) => (
             <li class="group">
-              <span class="group__bar" style={`background:${accent(i)}`} aria-hidden="true" />
+              <span class={`group__bar ${accent(i)}`} aria-hidden="true" />
               <h2 class="group__title">{g.title}</h2>
               <p class="group__tools">{g.tools.join(' · ')}</p>
               <ul class="group__items" role="list">
@@ -44,7 +44,7 @@ const methods = skills.levels[4]!;
       <ul class="ways" role="list">
         {
           ways.items.map((w, i) => (
-            <li class="way" style={`background:${accent(i)}`}>
+            <li class={`way ${accent(i)}`}>
               <h3 class="way__title">{w.title}</h3>
               <p class="way__text">{w.text}</p>
             </li>
@@ -62,7 +62,7 @@ const methods = skills.levels[4]!;
           mainLevels.map((level, i) => (
             <div class="level">
               <dt>
-                <span class="level__label" style={`background:${accent(i)}`}>
+                <span class={`level__label ${accent(i)}`}>
                   {level.label}
                 </span>
               </dt>

@@ -35,7 +35,7 @@ const { changelog } = challengesPage;
       <ul class="changelog__list" role="list">
         {
           changelog.items.map((item, i) => (
-            <li class="entry" style={`background:${accent(i)}`}>
+            <li class={`entry ${accent(i)}`}>
               <h3 class="entry__title">{item.title}</h3>
               <p class="entry__text">{item.text}</p>
             </li>

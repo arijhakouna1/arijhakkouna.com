@@ -6,8 +6,8 @@ import { a11y, stages } from '../content/en';
 <nav class="map" aria-label={a11y.stages} data-reveal>
   <ol role="list" class="map__list">
     {
-      stages.map((s, i) => (
-        <li style={`--i:${i}`}>
+      stages.map((s) => (
+        <li>
           <a href={s.href} class="map__item">
             <span class="map__num">{s.number}</span>
             <span class="map__text">

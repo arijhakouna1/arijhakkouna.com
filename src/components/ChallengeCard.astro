@@ -16,7 +16,7 @@ const { challenge, index, headingLevel: H = 'h3' } = Astro.props;
 <a class="card" href={`/challenges/${challenge.slug}`} data-story={challenge.slug}>
   <span class="card__meta">
     <span class="card__theme">{challenge.number} · {challenge.theme}</span>
-    <span class="card__badge" style={`background:${accent(index)}`}>{challenge.badge}</span>
+    <span class={`card__badge ${accent(index)}`}>{challenge.badge}</span>
   </span>
   <H class="card__title">{challenge.title}</H>
   <span class="card__text">{challenge.problem}</span>

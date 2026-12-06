@@ -216,17 +216,22 @@ html.is-locked {
 }
 
 /* Reveal: stage-bar and site-map dots light up when they enter the viewport (scripts/reveal.ts).
-   Only with JS (html.js, set in <head>) and only when motion is allowed. Uses the individual
+   Only when scripting is on (@media scripting) and motion is allowed. Uses the individual
    "scale" property so it never fights the hover "transform". */
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   /* No opacity change: text inside the dots keeps full contrast at every frame. */
-  html.js [data-reveal]:not(.is-revealed) :is(.stage__dot, .map__num) {
+  [data-reveal]:not(.is-revealed) :is(.stage__dot, .map__num) {
     scale: 0.55;
   }
   [data-reveal].is-revealed :is(.stage__dot, .map__num) {
     animation: dot-light 640ms var(--ease) backwards;
-    animation-delay: calc(var(--i, 0) * 90ms);
   }
+  /* Staggered: one dot after the other (no inline style, CSP-friendly). */
+  [data-reveal].is-revealed li:nth-child(2) :is(.stage__dot, .map__num) { animation-delay: 90ms; }
+  [data-reveal].is-revealed li:nth-child(3) :is(.stage__dot, .map__num) { animation-delay: 180ms; }
+  [data-reveal].is-revealed li:nth-child(4) :is(.stage__dot, .map__num) { animation-delay: 270ms; }
+  [data-reveal].is-revealed li:nth-child(5) :is(.stage__dot, .map__num) { animation-delay: 360ms; }
+  [data-reveal].is-revealed li:nth-child(6) :is(.stage__dot, .map__num) { animation-delay: 450ms; }
 }
 @keyframes dot-light {
   0% {
@@ -242,3 +247,10 @@ html.is-locked {
     box-shadow: 0 0 0 0 rgba(217, 116, 138, 0);
   }
 }
+
+/* Accent backgrounds (cards, badges, bars): see src/lib/accents.ts */
+.bg-blush { background: var(--blush); }
+.bg-pistachio { background: var(--pistachio); }
+.bg-lavender { background: var(--lavender); }
+.bg-nude { background: var(--nude); }
+.bg-forest { background: var(--forest); }

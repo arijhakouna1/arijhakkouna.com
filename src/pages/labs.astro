@@ -7,7 +7,7 @@ import { accent } from '../lib/accents';
 
 const { personal, academic } = labs;
 const p = personal.portfolio;
-const flowBg = ['var(--lavender)', null, 'var(--pistachio)', null, 'var(--forest)'];
+const flowBg = ['bg-lavender', null, 'bg-pistachio', null, 'bg-forest'];
 ---
 
 <BaseLayout title={seo.labs.title} description={seo.labs.description} current="labs" stage="labs">
@@ -40,8 +40,7 @@ const flowBg = ['var(--lavender)', null, 'var(--pistachio)', null, 'var(--forest
                 </li>
               ) : (
                 <li
-                  class:list={['flow__stage', { 'flow__stage--dark': i === 4 }]}
-                  style={`background:${flowBg[i]}`}
+                  class:list={['flow__stage', flowBg[i], { 'flow__stage--dark': i === 4 }]}
                 >
                   <span class="flow__name">{step.name}</span>
                   <span class="flow__note">{step.note}</span>
@@ -70,7 +69,7 @@ const flowBg = ['var(--lavender)', null, 'var(--pistachio)', null, 'var(--forest
         {
           academic.projects.map((proj, i) => (
             <li class="project">
-              <span class="project__bar" style={`background:${accent(i)}`} aria-hidden="true" />
+              <span class={`project__bar ${accent(i)}`} aria-hidden="true" />
               <p class="project__label">{proj.label}</p>
               <h3 class="project__title">{proj.title}</h3>
               <p class="project__text">{proj.text}</p>

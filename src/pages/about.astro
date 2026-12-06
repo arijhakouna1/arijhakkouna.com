@@ -72,7 +72,7 @@ const [termPrompt, ...termWords] = terminalTeaser.button.split(' ');
         {
           howIWork.items.map((t, i) => (
             <li class="trait">
-              <span class="trait__bar" style={`background:${accent(i)}`} aria-hidden="true" />
+              <span class={`trait__bar ${accent(i)}`} aria-hidden="true" />
               <h3 class="trait__title">{t.title}</h3>
               <p class="trait__text">{t.text}</p>
             </li>

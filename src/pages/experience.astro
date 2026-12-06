@@ -26,7 +26,7 @@ const storySlugs = [...new Set(experience.versions.flatMap((v) => v.items.flatMa
               </div>
               <div class="release__body">
                 <h2 class="release__head">
-                  <span class="release__version" style={`background:${accent(i)}`}>
+                  <span class={`release__version ${accent(i)}`}>
                     {v.version}
                   </span>
                   <span class="release__role">{v.role}</span>

@@ -102,7 +102,7 @@ const proofCards = proof.slugs.map((slug) => challenges.find((c) => c.slug === s
         {
           pillars.items.map((p, i) => (
             <li class="pillar">
-              <span class="pillar__num" style={`background:${accent(i)}`}>
+              <span class={`pillar__num ${accent(i)}`}>
                 {p.number}
               </span>
               <span class="pillar__label">{p.label}</span>
@@ -126,7 +126,7 @@ const proofCards = proof.slugs.map((slug) => challenges.find((c) => c.slug === s
           services.cards.map((s, i) => (
             <li>
               <a class="svc" href="/services">
-                <span class="svc__bar" style={`background:${accent(i)}`} aria-hidden="true" />
+                <span class={`svc__bar ${accent(i)}`} aria-hidden="true" />
                 <h3 class="svc__title">{s.title}</h3>
                 <span class="svc__text">{s.text}</span>
               </a>
