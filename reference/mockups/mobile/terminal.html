@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terminal, mobile (full screen)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif">
+<sc-if value="{{inline}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggle}}" style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; background: #142B1C; color: #FFFFFF; border: none; border-radius: 14px; padding: 14px 20px; cursor: pointer"><span style="color: #F3A9BD">&gt;_</span>try my terminal</button>
+</sc-if>
+<div style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-label="Arij's terminal" style="position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #FBFDF8; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px 12px 16px; background: #FFD3E6; border-bottom: 1px solid #EBC3D1">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #D9748A"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #C9E7B3"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #E4DAFF"></span>
+<span style="flex: 1; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 600; color: #1E3B28">arij@ah-services: ~</span>
+<button type="button" aria-label="Close terminal" onClick="{{toggle}}" style="width: 32px; height: 32px; border: none; border-radius: 8px; background: #FFFFFF; color: #1E3B28; font-size: 16px; cursor: pointer">×</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; background: #FFF5F8; flex-wrap: nowrap; overflow-x: auto; border-bottom: 1px solid #F1E4EA"><span style="font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #4B5A50; margin-right: 4px">Try a command:</span>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{c.run}}" style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; background: #FFFFFF; color: #1E3B28; border: 1.5px solid #D9748A; border-radius: 999px; padding: 7px 12px; flex: 0 0 auto; white-space: nowrap; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="padding: 16px; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.6">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+<sc-if value="{{l.link}}" hint-placeholder-val="{{ false }}"><a href="{{l.link}}" style="color: #B2275F; font-weight: 700; text-decoration: underline">{{l.text}}</a></sc-if><sc-if value="{{l.plain}}" hint-placeholder-val="{{ true }}"><span style="white-space: pre-wrap; color: {{l.color}}">{{l.text}}</span></sc-if>
+</sc-for>
+<label style="display: flex; align-items: center; gap: 8px; color: #B2275F"><span aria-hidden="true">arij@tunis:~$</span>
+<input type="text" aria-label="Terminal command" value="{{input}}" onChange="{{onChange}}" onKeyDown="{{onKey}}" placeholder="type help" autocomplete="off" spellcheck="false" style="flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #1E3B28; font: inherit; caret-color: #D9748A"></label>
+</div>
+
+</div>
+</sc-if>
+<sc-if value="{{showLauncher}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{toggle}}" aria-label="Open Arij's terminal" style="width: 58px; height: 58px; border-radius: 50%; border: 3px solid #FFD3E6; background: #142B1C; color: #F3A9BD; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: 18px; cursor: pointer; box-shadow: 0 12px 30px rgba(20, 43, 28, 0.28)">&gt;_</button>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"inline":{"editor":"boolean","default":false},"startOpen":{"editor":"boolean","default":true},"placement":{"editor":"enum","options":["fixed","flow"],"default":"fixed"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { open: p.startOpen ?? true, input: "", lines: [
+{ text: "Welcome ✦ low drama, high availability.", color: "#2F5A3C" },
+{ text: "Tap a command above, or type it below.", color: "#4B5A50" }
+] };
+}
+answer(cmd) {
+const c = cmd.trim().toLowerCase();
+const R = {
+"help": "Available commands:\n  whoami       who I am\n  experience   my changelog\n  skills       what I know, and how well\n  stack        my daily tools\n  services     what I can do for you\n  challenges   what I solved\n  languages    how we can talk\n  status       am I available?\n  contact      how to reach me\n  date         time in Tunis\n  vibe-check   a little honesty\n  clear        clean the screen",
+"whoami": "Arij Hakkouna · DevOps engineer · Tunis\nFrom intern to DevOps consultant (2023 – 2026).\nPink outside, Production inside.",
+"experience": "v3  DevOps Consultant      2025 – 2026  · whole DevOps scope from March 2026, migration of 14 services\nv2  Junior DevOps Engineer  2023 – 2025  · CI/CD v2, automated release chain, DevOps PO\nv1  DevOps Intern           2023         · Jenkins pipelines to declarative + Bash",
+"skills": "daily use  Linux · Bash · Docker · Docker Compose · Jenkins · Git · GitLab admin · Ansible · Nexus\nsolid      Terraform · Python · Vault · Keycloak · OpenLDAP · Nginx · DNS · Grafana · Microsoft 365\nbasics     Azure · AWS · Windows Server\nacademic   Kubernetes · Prometheus · PostgreSQL · MongoDB",
+"stack": "jenkins · gitlab · docker-compose · nginx · keycloak · openldap · vault · nexus · sonarqube · grafana · uptime-kuma · wiki.js",
+"challenges": "→ 14-service migration\n→ 1.3 TB freed on a production server\n→ almost fully automated release chain\n→ self-building appliance\n→ unstable network fixed",
+"services": "Pipelines & automation\nDeployment & infrastructure\nNetwork & access\nAudit & monitoring",
+"languages": "arabic (native) · french (B2) · english (B2) · turkish (B1) · german (A1)",
+"status": "● available · full-time, freelance or per project · remote, Tunisia or relocation",
+"contact": "email     hakkounaarij@gmail.com\nlinkedin  linkedin.com/in/arij-hakkouna-75455b1bb\ngithub    github.com/arijhakouna1",
+"ls": "about  services  experience  labs  contact",
+"pwd": "/home/arij/tunis",
+"sudo hire-arij": "[sudo] permission granted ✓\nGreat choice. Head to the contact page and say hi.",
+"rm -rf /": "Nice try. Not on my watch. ✦"
+};
+if (c === "") return null;
+if (c === "date") return new Date().toLocaleString("en-GB", { timeZone: "Africa/Tunis", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " · Tunis time";
+if (c === "vibe-check") { const v = ["low drama, high availability ✦", "I don't do drama. I do rollbacks.", "my backups have backups.", "it's giving… declarative pipelines.", "pink outside, production inside. no cap.", "slay the bugs, not the servers.", "main character energy, sidekick to your developers.", "documented it. you're welcome."]; return "vibe check ✓  " + v[Math.floor(Math.random() * v.length)]; }
+if (R[c]) return R[c];
+return "command not found: " + c + "\nTry 'help'.";
+}
+run(cmd) {
+const c = cmd.trim().toLowerCase();
+if (c === "clear") { this.setState({ lines: [], input: "" }); return; }
+const out = this.answer(cmd);
+const add = [{ text: "arij@tunis:~$ " + cmd, color: "#B2275F" }];
+if (out) add.push({ text: out, color: c.startsWith("command") ? "#B2275F" : "#1E3B28" });
+if (c === "services") add.push({ text: "→ see the Services page", color: "#B2275F", link: "ServicesFM.dc.html" });
+if (c === "challenges") add.push({ text: "→ read the stories", color: "#B2275F", link: "ChallengesFM.dc.html" });
+this.setState({ lines: this.state.lines.concat(add), input: "" });
+}
+renderVals() {
+const inline = this.props.inline ?? false;
+const cmds = ["help", "whoami", "experience", "challenges", "skills", "stack", "services", "languages", "status", "contact", "date", "vibe-check", "clear", "sudo hire-arij"];
+const flow = (this.props.placement ?? "fixed") === "flow";
+return {
+pos: flow ? "absolute" : "fixed",
+top: flow ? "0" : "150px",
+inline,
+open: this.state.open,
+showLauncher: !inline && !this.state.open,
+launcherLabel: this.state.open ? "close terminal" : "open my terminal",
+toggle: () => this.setState({ open: !this.state.open }),
+lines: this.state.lines.map((l) => ({ ...l, link: l.link || "", plain: !l.link })),
+input: this.state.input,
+onChange: (e) => this.setState({ input: e.target.value }),
+onKey: (e) => { if (e.key === "Enter") this.run(this.state.input); },
+chips: cmds.map((k) => ({ label: k, run: () => this.run(k) }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "windowTitle": "arij@ah-services: ~",
+  "prompt": "arij@tunis:~$ ",
+  "welcome": [
+    "Welcome ✦ low drama, high availability.",
+    "Tap a command above, or type it below."
+  ],
+  "tabLabels": {
+    "closed": "open my terminal",
+    "open": "close terminal"
+  },
+  "chipsLabel": "Try a command:",
+  "inputPlaceholder": "type help",
+  "chips": [
+    "help",
+    "whoami",
+    "experience",
+    "challenges",
+    "skills",
+    "stack",
+    "services",
+    "languages",
+    "status",
+    "contact",
+    "date",
+    "vibe-check",
+    "clear",
+    "sudo hire-arij"
+  ],
+  "commands": {
+    "help": "Available commands:\n  whoami       who I am\n  experience   my changelog\n  skills       what I know, and how well\n  stack        my daily tools\n  services     what I can do for you\n  challenges   what I solved\n  languages    how we can talk\n  status       am I available?\n  contact      how to reach me\n  date         time in Tunis\n  vibe-check   a little honesty\n  clear        clean the screen",
+    "whoami": "Arij Hakkouna · DevOps engineer · Tunis\nFrom intern to DevOps consultant (2023 – 2026).\nPink outside, Production inside.",
+    "experience": "v3  DevOps Consultant      2025 – 2026  · whole DevOps scope from March 2026, migration of 14 services\nv2  Junior DevOps Engineer  2023 – 2025  · CI/CD v2, automated release chain, DevOps PO\nv1  DevOps Intern           2023         · Jenkins pipelines to declarative + Bash",
+    "skills": "daily use  Linux · Bash · Docker · Docker Compose · Jenkins · Git · GitLab admin · Ansible · Nexus\nsolid      Terraform · Python · Vault · Keycloak · OpenLDAP · Nginx · DNS · Grafana · Microsoft 365\nbasics     Azure · AWS · Windows Server\nacademic   Kubernetes · Prometheus · PostgreSQL · MongoDB",
+    "stack": "jenkins · gitlab · docker-compose · nginx · keycloak · openldap · vault · nexus · sonarqube · grafana · uptime-kuma · wiki.js",
+    "challenges": "→ 14-service migration\n→ 1.3 TB freed on a production server\n→ almost fully automated release chain\n→ self-building appliance\n→ unstable network fixed",
+    "services": "Pipelines & automation\nDeployment & infrastructure\nNetwork & access\nAudit & monitoring",
+    "languages": "arabic (native) · french (B2) · english (B2) · turkish (B1) · german (A1)",
+    "status": "● available · full-time, freelance or per project · remote, Tunisia or relocation",
+    "contact": "email     hakkounaarij@gmail.com\nlinkedin  linkedin.com/in/arij-hakkouna-75455b1bb\ngithub    github.com/arijhakouna1",
+    "ls": "services  challenges  experience  labs  about  contact",
+    "pwd": "/home/arij/tunis",
+    "sudo hire-arij": "[sudo] permission granted ✓\nGreat choice. Head to the contact page and say hi.",
+    "rm -rf /": "Nice try. Not on my watch. ✦"
+  },
+  "special": {
+    "date": "Current date and time in Africa/Tunis, en-GB, e.g. 'Sunday 6 December 2026 at 00:15 · Tunis time'",
+    "vibe-check": "'vibe check ✓  ' + one random line of vibeLines",
+    "clear": "empties the output"
+  },
+  "vibeLines": [
+    "low drama, high availability ✦",
+    "I don't do drama. I do rollbacks.",
+    "my backups have backups.",
+    "it's giving… declarative pipelines.",
+    "pink outside, production inside. no cap.",
+    "slay the bugs, not the servers.",
+    "main character energy, sidekick to your developers.",
+    "documented it. you're welcome."
+  ],
+  "afterOutputLinks": {
+    "services": {
+      "text": "→ see the Services page",
+      "href": "/services"
+    },
+    "challenges": {
+      "text": "→ read the stories",
+      "href": "/challenges"
+    }
+  },
+  "notFound": "command not found: <cmd>\nTry 'help'."
+}
