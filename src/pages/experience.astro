@@ -1,9 +1,180 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageTop from '../components/PageTop.astro';
+import PageHero from '../components/PageHero.astro';
 import { experience, seo } from '../content/en';
+import { accent } from '../lib/accents';
 ---
 
 <BaseLayout title={seo.experience.title} description={seo.experience.description} current="experience" stage="experience">
-  <PageTop stage="experience" title={experience.title} />
+  <PageHero stage="experience" kicker={experience.kicker} title={experience.title}>
+    <Fragment slot="intro"><strong>{experience.company}</strong>{experience.companyRest}</Fragment>
+  </PageHero>
+
+  <section aria-label={experience.title}>
+    <div class="timeline-wrap">
+      <ol class="timeline" role="list">
+        {
+          experience.versions.map((v, i) => (
+            <li class="release">
+              <div class="release__rail" aria-hidden="true">
+                <span class="release__dot" />
+                <span class="release__line" />
+              </div>
+              <div class="release__body">
+                <h2 class="release__head">
+                  <span class="release__version" style={`background:${accent(i)}`}>
+                    {v.version}
+                  </span>
+                  <span class="release__role">{v.role}</span>
+                  <span class="release__period">{v.period}</span>
+                </h2>
+                {'keptTag' in v && (
+                  <p class="release__tags">
+                    <span class="release__kept">{v.keptTag}</span>
+                    <span class="release__new">{v.newTag}</span>
+                  </p>
+                )}
+                <ul class="release__items">
+                  {v.items.map((item) => (
+                    <li>
+                      {item.text}
+                      {item.story && (
+                        <>
+                          {' '}
+                          <a class="release__story" href={`/challenges/${item.story}`} data-story={item.story}>
+                            {experience.storyLink}
+                          </a>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .timeline-wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) 32px;
+  }
+  .timeline {
+    margin: 0;
+  }
+  .release {
+    display: flex;
+    gap: 28px;
+  }
+  .release__rail {
+    flex: 0 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .release__dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 5px solid var(--pink);
+    margin-top: 8px;
+  }
+  .release__line {
+    flex: 1;
+    width: 4px;
+    background: var(--pink);
+    opacity: 0.5;
+  }
+  .release__body {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .release__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: baseline;
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .release__version {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .release__role {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.1;
+  }
+  .release__period {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--raspberry);
+  }
+  .release__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .release__kept {
+    background: var(--mint);
+    border: 1px solid var(--pistachio);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .release__new {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--raspberry);
+  }
+  .release__items {
+    margin: 0;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .release__items li {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .release__story {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @media (max-width: 767px) {
+    .release {
+      gap: 14px;
+    }
+    .release__rail {
+      flex-basis: 22px;
+    }
+    .release__role {
+      font-size: 24px;
+    }
+    .release__body {
+      padding-bottom: 32px;
+    }
+    .release__items li {
+      font-size: 15px;
+    }
+  }
+</style>

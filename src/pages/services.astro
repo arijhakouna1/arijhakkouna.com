@@ -1,9 +1,305 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageTop from '../components/PageTop.astro';
-import { services, seo } from '../content/en';
+import PageHero from '../components/PageHero.astro';
+import Kicker from '../components/Kicker.astro';
+import { seo, services } from '../content/en';
+import { accent } from '../lib/accents';
+
+const { groups, ways, skills, process } = services;
+const mainLevels = skills.levels.slice(0, 4);
+const methods = skills.levels[4]!;
 ---
 
 <BaseLayout title={seo.services.title} description={seo.services.description} current="services" stage="services">
-  <PageTop stage="services" title={services.title} />
+  <PageHero stage="services" kicker={services.kicker} title={services.title}>
+    <Fragment slot="intro">{services.intro}</Fragment>
+  </PageHero>
+
+  <section aria-label={services.title}>
+    <div class="container groups-wrap">
+      <ul class="groups" role="list">
+        {
+          groups.map((g, i) => (
+            <li class="group">
+              <span class="group__bar" style={`background:${accent(i)}`} aria-hidden="true" />
+              <h2 class="group__title">{g.title}</h2>
+              <p class="group__tools">{g.tools.join(' · ')}</p>
+              <ul class="group__items" role="list">
+                {g.items.map((item) => (
+                  <li>
+                    <strong>{item.title}</strong> · <span class="group__text">{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="ways-title">
+    <div class="container ways-wrap">
+      <Kicker as="h2" id="ways-title" number={ways.number} text={ways.kicker} />
+      <ul class="ways" role="list">
+        {
+          ways.items.map((w, i) => (
+            <li class="way" style={`background:${accent(i)}`}>
+              <h3 class="way__title">{w.title}</h3>
+              <p class="way__text">{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="skills" aria-labelledby="skills-title">
+    <div class="container skills__inner">
+      <Kicker as="h2" id="skills-title" number={skills.number} text={skills.kicker} />
+      <dl class="levels">
+        {
+          mainLevels.map((level, i) => (
+            <div class="level">
+              <dt>
+                <span class="level__label" style={`background:${accent(i)}`}>
+                  {level.label}
+                </span>
+              </dt>
+              <dd>
+                <ul class="chip-list" role="list">
+                  {level.items.map((s) => (
+                    <li class="chip">{s}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="methods">
+        <h3 class="methods__label">{methods.label}</h3>
+        <ul class="chip-list" role="list">
+          {methods.items.map((s) => <li class="chip">{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="process-title">
+    <div class="container process-wrap">
+      <Kicker as="h2" id="process-title" number={process.number} text={process.kicker} />
+      <ol class="process" role="list">
+        {
+          process.steps.map((step) => (
+            <li class="step">
+              <span class="step__num">{step.number}</span>
+              <h3 class="step__title">{step.title}</h3>
+              <p class="step__text">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .groups-wrap {
+    padding-bottom: 56px;
+  }
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+  }
+  .group {
+    background: var(--white);
+    border-radius: var(--radius-card);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-card);
+  }
+  .group__bar {
+    width: 40px;
+    height: 6px;
+    border-radius: 3px;
+  }
+  .group__title {
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .group__tools {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--sage);
+  }
+  .group__items {
+    margin: 6px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .group__text {
+    color: var(--sage);
+  }
+
+  .ways-wrap {
+    padding-bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+  }
+  .way {
+    border-radius: var(--radius-card-sm);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .way__title {
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+  .way__text {
+    font-size: 15px;
+  }
+
+  .skills {
+    background: var(--ballet);
+  }
+  .skills__inner {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .levels {
+    margin: 0;
+  }
+  .level {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .level dt {
+    flex: 0 0 160px;
+  }
+  .level dd {
+    flex: 999 1 500px;
+    min-width: 0;
+    margin: 0;
+  }
+  .level__label {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .methods__label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    margin-right: 6px;
+    letter-spacing: 0;
+  }
+
+  .process-wrap {
+    padding-top: 56px;
+    padding-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .process {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    background: var(--mint);
+    border-radius: var(--radius-card);
+    padding: 30px;
+    margin: 0;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .step__num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--raspberry);
+  }
+  .step__title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  .step__text {
+    font-size: 15px;
+    color: var(--sage);
+  }
+
+  @media (max-width: 1023px) {
+    .process {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767px) {
+    .groups,
+    .ways,
+    .process {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .group {
+      padding: 22px;
+    }
+    .groups-wrap,
+    .ways-wrap {
+      padding-bottom: 44px;
+    }
+    .skills__inner {
+      padding-top: 44px;
+      padding-bottom: 44px;
+    }
+    .level {
+      gap: 12px;
+    }
+    .process-wrap {
+      padding-top: 44px;
+    }
+    .process {
+      padding: 22px;
+      gap: 18px;
+    }
+  }
+</style>

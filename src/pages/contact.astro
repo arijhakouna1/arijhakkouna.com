@@ -1,9 +1,86 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageTop from '../components/PageTop.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBlock from '../components/ContactBlock.astro';
 import { contactPage, seo } from '../content/en';
 ---
 
 <BaseLayout title={seo.contact.title} description={seo.contact.description} current="contact" stage="contact">
-  <PageTop stage="contact" title={contactPage.title} />
+  <PageHero stage="contact" kicker={contactPage.kicker} title={contactPage.title}>
+    <Fragment slot="intro">{contactPage.intro}</Fragment>
+  </PageHero>
+
+  <ContactBlock number="06.1" />
+
+  <section aria-label={contactPage.title}>
+    <div class="container info-wrap">
+      <ul class="info" role="list">
+        {
+          contactPage.cards.map((card) => (
+            <li class="info__card">
+              <span class="info__label">{card.label}</span>
+              {card.href ? (
+                <a class="info__value" href={card.href}>
+                  {card.value}
+                </a>
+              ) : (
+                <span class="info__value">{card.value}</span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .info-wrap {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+  .info {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+  }
+  .info__card {
+    background: var(--white);
+    border-radius: var(--radius-card-sm);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-card);
+  }
+  .info__label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--raspberry);
+  }
+  .info__value {
+    font-weight: 700;
+    color: var(--forest);
+    overflow-wrap: anywhere;
+  }
+  a.info__value:hover {
+    color: var(--raspberry);
+  }
+  @media (max-width: 1023px) {
+    .info {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767px) {
+    .info {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .info-wrap {
+      padding-top: 40px;
+      padding-bottom: 44px;
+    }
+  }
+</style>

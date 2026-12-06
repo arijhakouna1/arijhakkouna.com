@@ -1,9 +1,448 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageTop from '../components/PageTop.astro';
+import StageBar from '../components/StageBar.astro';
+import ArchPhoto from '../components/ArchPhoto.astro';
+import Kicker from '../components/Kicker.astro';
 import { about, seo } from '../content/en';
+import { accent } from '../lib/accents';
+
+const { chapters, terminalTeaser, howIWork, lookingFor, education, languages } = about;
+const [termPrompt, ...termWords] = terminalTeaser.button.split(' ');
 ---
 
 <BaseLayout title={seo.about.title} description={seo.about.description} current="about" stage="about">
-  <PageTop stage="about" title={about.title} />
+  <section>
+    <div class="container intro">
+      <StageBar current="about" />
+      <div class="intro__row">
+        <div class="intro__photo">
+          <ArchPhoto backdrop="blush" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 80vw, 420px" />
+        </div>
+        <div class="intro__text">
+          <p class="intro__hand hand">{about.handwritten}</p>
+          <h1>{about.title}</h1>
+          <p class="intro__lead">{about.intro}</p>
+
+          <ol class="chapters" role="list">
+            {
+              chapters.map((ch) => (
+                <li class="chapter">
+                  <span class="chapter__num" aria-hidden="true">
+                    {ch.number}
+                  </span>
+                  <div class="chapter__body">
+                    <h2 class="chapter__head">
+                      <span class="chapter__title">{ch.title}</span>
+                      <span class="chapter__period">{ch.period}</span>
+                    </h2>
+                    <p class="chapter__text">{ch.text}</p>
+                    {'links' in ch && (
+                      <p class="chapter__links">
+                        {ch.links.map((l) => (
+                          <a class="club" href={l.href} target="_blank" rel="noopener noreferrer">
+                            {l.label}
+                          </a>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="teaser">
+            <p class="teaser__text">
+              <span class="teaser__hand hand">{terminalTeaser.handwritten}</span>
+              <span class="teaser__line">{terminalTeaser.text}</span>
+            </p>
+            <button type="button" class="teaser__btn" data-terminal-open>
+              <span class="teaser__prompt" aria-hidden="true">{termPrompt}</span>{termWords.join(' ')}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="container work__inner">
+      <Kicker as="h2" id="work-title" number={howIWork.number} text={howIWork.kicker} />
+      <ul class="traits" role="list">
+        {
+          howIWork.items.map((t, i) => (
+            <li class="trait">
+              <span class="trait__bar" style={`background:${accent(i)}`} aria-hidden="true" />
+              <h3 class="trait__title">{t.title}</h3>
+              <p class="trait__text">{t.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="looking">
+        <strong class="looking__label">{lookingFor.label} </strong><span class="looking__text">{lookingFor.text}</span>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container edu">
+      <div class="edu__main">
+        <Kicker as="h2" number={education.number} text={education.kicker} />
+        <ul class="schools" role="list">
+          {
+            education.items.map((e) => (
+              <li class="school">
+                <span class="school__period">{e.period}</span>
+                <span class="school__body">
+                  <h3 class="school__name">{e.school}</h3>
+                  <span class="school__degree">{e.degree}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="plot">
+          <p class="plot__hand hand">{education.box.handwritten}</p>
+          <p class="plot__text">{education.box.text}<strong>{education.box.strong}</strong></p>
+        </div>
+      </div>
+      <div class="edu__side">
+        <Kicker as="h2" number={languages.number} text={languages.kicker} />
+        <ul class="chip-list" role="list">
+          {languages.items.map((l) => <li class="chip">{l.name} · {l.level}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .intro {
+    padding-top: 40px;
+    padding-bottom: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .intro__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: flex-start;
+  }
+  .intro__photo {
+    flex: 1 1 400px;
+    min-width: 0;
+    max-width: 460px;
+    align-self: center;
+    margin-inline: auto;
+  }
+  .intro__text {
+    flex: 999 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .intro__hand {
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--raspberry);
+  }
+  h1 {
+    font-size: 52px;
+    line-height: 1.04;
+    letter-spacing: -2px;
+  }
+  .intro__lead {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .chapters {
+    margin: 0;
+  }
+  .chapter {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .chapter__num {
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 4px solid var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--raspberry);
+  }
+  .chapter__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .chapter__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .chapter__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+  }
+  .chapter__period {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--raspberry);
+  }
+  .chapter__text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--sage);
+  }
+  .chapter__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .club {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--pink);
+    color: var(--raspberry);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .club:hover {
+    background: var(--blush);
+    color: var(--forest);
+  }
+  .teaser {
+    background: var(--mint);
+    border-radius: var(--radius-card-sm);
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .teaser__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .teaser__hand {
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--raspberry);
+  }
+  .teaser__line {
+    font-size: 15px;
+    color: var(--sage);
+  }
+  .teaser__btn {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--terminal);
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    padding: 14px 20px;
+    cursor: pointer;
+  }
+  .teaser__btn:hover {
+    background: var(--forest-2);
+  }
+  .teaser__prompt {
+    color: var(--slogan-pink);
+  }
+
+  .work {
+    background: var(--ballet);
+  }
+  .work__inner {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .traits {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+  }
+  .trait {
+    background: var(--white);
+    border-radius: var(--radius-card-sm);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-card);
+  }
+  .trait__bar {
+    width: 32px;
+    height: 6px;
+    border-radius: 3px;
+  }
+  .trait__title {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+  .trait__text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--sage);
+  }
+  .looking {
+    background: var(--white);
+    border-radius: var(--radius-card-sm);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-card);
+  }
+  .looking__label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .looking__text {
+    font-size: 16px;
+    color: var(--sage);
+  }
+
+  .edu {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .edu__main {
+    flex: 999 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .edu__side {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .schools {
+    margin: 0;
+  }
+  .school {
+    display: flex;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .school__period {
+    flex: 0 0 130px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--raspberry);
+    padding-top: 3px;
+  }
+  .school__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .school__name {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  .school__degree {
+    font-size: 15px;
+    color: var(--sage);
+  }
+  .plot {
+    background: var(--mint);
+    border-radius: var(--radius-card-sm);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .plot__hand {
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--raspberry);
+  }
+  .plot__text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1023px) {
+    .traits {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767px) {
+    .intro__row {
+      gap: 24px;
+    }
+    .intro__hand {
+      font-size: 24px;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+    .chapter {
+      gap: 14px;
+    }
+    .traits {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .work__inner,
+    .edu {
+      padding-top: 44px;
+      padding-bottom: 44px;
+    }
+    .school {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .school__period {
+      flex-basis: auto;
+    }
+    .teaser__btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

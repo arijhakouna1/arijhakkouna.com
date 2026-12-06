@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageTop from '../../components/PageTop.astro';
+import StageBar from '../../components/StageBar.astro';
+import StoryWindow from '../../components/StoryWindow.astro';
+import StoryContent from '../../components/StoryContent.astro';
 import { challenges, challengeSeo, type Challenge } from '../../content/en';
 
 export const getStaticPaths = (() =>
@@ -15,5 +17,22 @@ const meta = challengeSeo(challenge.title, challenge.problem);
 ---
 
 <BaseLayout title={meta.title} description={meta.description} current="challenges" stage="challenges">
-  <PageTop stage="challenges" title={challenge.title} />
+  <section>
+    <div class="container story-page">
+      <StageBar current="challenges" />
+      <StoryWindow slug={challenge.slug} closeHref="/challenges">
+        <StoryContent challenge={challenge} headingLevel="h1" />
+      </StoryWindow>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .story-page {
+    padding-top: 40px;
+    padding-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+</style>
