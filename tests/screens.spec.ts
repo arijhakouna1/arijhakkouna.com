@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { routes } from './routes';
+import { isMobile, screensDir } from './helpers';
 
 for (const route of routes) {
   test(`${route.name}: layout, a11y and screenshot`, async ({ page }, testInfo) => {
@@ -25,8 +26,21 @@ for (const route of routes) {
     );
     expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(0);
 
-    // Skip link is the first focusable element and targets <main>
-    await page.keyboard.press('Tab');
+    // Skip link is the first focusable element and targets <main>.
+    // Chromium: real Tab key. WebKit (Playwright on Windows) does not tab to links like Safari's default,
+    // so there we check the DOM order of focusable elements and focus it programmatically.
+    if (testInfo.project.use.browserName === 'webkit') {
+      const firstFocusable = await page.evaluate(() => {
+        const el = document.querySelector<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])',
+        );
+        return el?.getAttribute('href') ?? el?.outerHTML ?? null;
+      });
+      expect(firstFocusable).toBe('#main');
+      await page.locator('a.skip').focus();
+    } else {
+      await page.keyboard.press('Tab');
+    }
     const focused = page.locator(':focus');
     await expect(focused).toHaveAttribute('href', '#main');
     await expect(focused).toBeVisible();
@@ -44,14 +58,14 @@ for (const route of routes) {
     await page.keyboard.press('Shift+Tab'); // drop focus ring from the screenshot
     await page.locator('body').click({ position: { x: 1, y: 1 } }).catch(() => {});
     await page.screenshot({
-      path: `test-results/screens/${testInfo.project.name}/${route.name}.png`,
+      path: `${screensDir(testInfo)}/${route.name}.png`,
       fullPage: true,
     });
   });
 }
 
 test('mobile: active nav pill is scrolled into view', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'mobile-390', 'mobile only');
+  test.skip(!isMobile(testInfo), 'mobile only');
   await page.goto('/contact');
   const active = page.locator('.mheader [aria-current="page"]');
   await expect(active).toBeInViewport({ ratio: 1 });

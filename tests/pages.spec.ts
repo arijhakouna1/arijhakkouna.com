@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { isMobile } from './helpers';
 
 const slugs = ['migration', 'storage', 'release', 'appliance', 'network'] as const;
 
@@ -26,10 +27,10 @@ for (const slug of slugs) {
     await expect(visible).toHaveAttribute('aria-label', /.+/);
 
     // Desktop file from 768 px up, mobile file below
-    const isMobile = testInfo.project.name === 'mobile-390';
+    const mobile = isMobile(testInfo);
     const viewBox = await visible.getAttribute('viewBox');
     const [, , w, h] = (viewBox ?? '').split(' ').map(Number);
-    expect(isMobile ? h! > w! : w! > h!, `viewBox ${viewBox}`).toBe(true);
+    expect(mobile ? h! > w! : w! > h!, `viewBox ${viewBox}`).toBe(true);
 
     const dupes = await page.evaluate(() => {
       const ids = [...document.querySelectorAll('[id]')].map((el) => el.id);

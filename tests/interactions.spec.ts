@@ -3,10 +3,10 @@ import AxeBuilder from '@axe-core/playwright';
 
 const WEB3FORMS = 'https://api.web3forms.com/submit';
 
-const isMobile = (testInfo: TestInfo) => testInfo.project.name === 'mobile-390';
+import { isMobile, screensDir } from './helpers';
 
 const shot = async (page: Page, testInfo: TestInfo, name: string) => {
-  await page.screenshot({ path: `test-results/screens/${testInfo.project.name}/interaction-${name}.png` });
+  await page.screenshot({ path: `${screensDir(testInfo)}/interaction-${name}.png` });
 };
 
 const expectNoBlockingAxe = async (page: Page) => {

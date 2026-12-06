@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { routes } from './routes';
+import { isMobile } from './helpers';
 
 type Rule = { pattern: RegExp; headers: Record<string, string> };
 
@@ -29,7 +30,13 @@ const headersFor = (pathname: string) =>
 
 const csp = headersFor('/')['Content-Security-Policy']!;
 
+// WebKit applies upgrade-insecure-requests to http://localhost (Chromium exempts it), which breaks the
+// local http preview. Production is https only, so the directive is dropped for WebKit in this test only.
+const localCsp = (browserName: string, value: string) =>
+  browserName === 'webkit' ? value.replace(/;\s*upgrade-insecure-requests/, '') : value;
+
 const withHeaders = async (page: Page) => {
+  const browserName = page.context().browser()?.browserType().name() ?? 'chromium';
   const violations: string[] = [];
   await page.exposeFunction('__cspViolation', (v: string) => violations.push(v));
   await page.addInitScript(() => {
@@ -42,7 +49,11 @@ const withHeaders = async (page: Page) => {
   await page.route(/^http:\/\/localhost:\d+\//, async (route) => {
     const response = await route.fetch();
     const { pathname } = new URL(route.request().url());
-    await route.fulfill({ response, headers: { ...response.headers(), ...headersFor(pathname) } });
+    const headers = { ...response.headers(), ...headersFor(pathname) };
+    if (headers['Content-Security-Policy']) {
+      headers['Content-Security-Policy'] = localCsp(browserName, headers['Content-Security-Policy']);
+    }
+    await route.fulfill({ response, headers });
   });
   return violations;
 };
@@ -66,7 +77,7 @@ test.describe('security headers', () => {
   });
 
   for (const route of routes) {
-    test(`${route.name}: no CSP violation`, async ({ page }) => {
+    test(`${route.name}: no CSP violation`, async ({ page, browserName }) => {
       const violations = await withHeaders(page);
       const consoleMessages: string[] = [];
       page.on('console', (msg) => {
@@ -74,7 +85,7 @@ test.describe('security headers', () => {
         if (msg.type() === 'error') consoleMessages.push(msg.text());
       });
       const response = await page.goto(route.path);
-      expect(response?.headers()['content-security-policy']).toBe(csp);
+      expect(response?.headers()['content-security-policy']).toBe(localCsp(browserName, csp));
       await page.evaluate(() => document.fonts.ready);
       await page.waitForLoadState('networkidle');
       expect(violations).toEqual([]);
@@ -96,7 +107,7 @@ test.describe('security headers', () => {
 
     // Terminal
     const launcher =
-      testInfo.project.name === 'mobile-390' ? page.locator('button.term-fab') : page.locator('button.tab[data-terminal-open]');
+      isMobile(testInfo) ? page.locator('button.term-fab') : page.locator('button.tab[data-terminal-open]');
     await launcher.click();
     await page.locator('[data-terminal-input]').fill('services');
     await page.locator('[data-terminal-input]').press('Enter');

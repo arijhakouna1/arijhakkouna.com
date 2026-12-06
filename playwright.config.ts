@@ -11,14 +11,17 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: `http://localhost:${PORT}`,
-    browserName: 'chromium',
     trace: 'retain-on-failure',
   },
-  projects: [
-    { name: 'mobile-390', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
-    { name: 'tablet-768', use: { viewport: { width: 768, height: 1024 } } },
-    { name: 'desktop-1440', use: { viewport: { width: 1440, height: 900 } } },
-  ],
+  // Chromium + WebKit (Safari engine) × 390×844, 768×1024, 1440×900
+  projects: (['chromium', 'webkit'] as const).flatMap((browserName) => [
+    {
+      name: `${browserName}-390`,
+      use: { browserName, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+    },
+    { name: `${browserName}-768`, use: { browserName, viewport: { width: 768, height: 1024 } } },
+    { name: `${browserName}-1440`, use: { browserName, viewport: { width: 1440, height: 900 } } },
+  ]),
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
