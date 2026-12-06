@@ -15,11 +15,11 @@ const state = (i: number) => (i < activeIndex ? 'done' : i === activeIndex ? 'ac
 ---
 
 <div class="stages">
-  <nav class="stages__desktop" aria-label={a11y.stages}>
+  <nav class="stages__desktop" aria-label={a11y.stages} data-reveal>
   <ol role="list">
     {
       stages.map((s, i) => (
-        <li class={`stage stage--${state(i)}`}>
+        <li class={`stage stage--${state(i)}`} style={`--i:${i}`}>
           <a href={s.href} aria-current={i === activeIndex ? 'step' : undefined}>
             <span class="stage__dotbox" aria-hidden="true"><span class="stage__dot" /></span>
             <span class="stage__num">{s.number}</span>
@@ -46,6 +46,10 @@ const state = (i: number) => (i < activeIndex ? 'done' : i === activeIndex ? 'ac
     )
   }
 </div>
+
+<script>
+  import '../scripts/reveal';
+</script>
 
 <style>
   /* ---------- desktop / tablet ---------- */

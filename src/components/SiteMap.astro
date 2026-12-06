@@ -3,11 +3,11 @@
 import { a11y, stages } from '../content/en';
 ---
 
-<nav class="map" aria-label={a11y.stages}>
+<nav class="map" aria-label={a11y.stages} data-reveal>
   <ol role="list" class="map__list">
     {
-      stages.map((s) => (
-        <li>
+      stages.map((s, i) => (
+        <li style={`--i:${i}`}>
           <a href={s.href} class="map__item">
             <span class="map__num">{s.number}</span>
             <span class="map__text">
@@ -20,6 +20,10 @@ import { a11y, stages } from '../content/en';
     }
   </ol>
 </nav>
+
+<script>
+  import '../scripts/reveal';
+</script>
 
 <style>
   .map__list {
