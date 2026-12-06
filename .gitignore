@@ -27,3 +27,6 @@ npm-debug.log*
 Thumbs.db
 desktop.ini
 .idea/
+
+# Lighthouse CI reports
+.lighthouseci/
