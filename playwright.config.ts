@@ -24,5 +24,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    // Placeholder so the form has a key in tests; the network call is mocked. Not a real key.
+    env: { PUBLIC_WEB3FORMS_ACCESS_KEY: 'playwright-placeholder' },
   },
 });
