@@ -62,7 +62,7 @@ export const about = {
   },
   lookingFor: {
     label: "What I'm looking for ·",
-    text: 'A healthy, collaborative team with a young mindset, that values what people bring. Open to relocating anywhere.',
+    text: 'A healthy, collaborative team that stays curious, moves fast and values what everyone brings. Open to relocating anywhere.',
   },
   education: {
     number: '05.2',

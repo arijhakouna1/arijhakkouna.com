@@ -76,7 +76,7 @@ export const stages: Stage[] = [
   { key: 'challenges', number: '02', label: 'Challenges', tagline: 'what I solved', href: '/challenges' },
   { key: 'experience', number: '03', label: 'Experience', tagline: 'what I did', href: '/experience' },
   { key: 'labs', number: '04', label: 'Labs', tagline: 'what I build', href: '/labs' },
-  { key: 'about', number: '05', label: 'About', tagline: 'who I am', href: '/about' },
+  { key: 'about', number: '05', label: 'About', tagline: 'who am I', href: '/about' },
   { key: 'contact', number: '06', label: 'Contact', tagline: "let's talk", href: '/contact' },
 ];
 
@@ -90,7 +90,7 @@ export const nextStage: Partial<Record<StageKey, NextStageText>> = {
   services: { kicker: 'NEXT STAGE · 02', title: 'Challenges: what I solved', href: '/challenges' },
   challenges: { kicker: 'NEXT STAGE · 03', title: 'Experience: what I did', href: '/experience' },
   experience: { kicker: 'NEXT STAGE · 04', title: 'Labs: what I build', href: '/labs' },
-  labs: { kicker: 'NEXT STAGE · 05', title: 'About: who I am', href: '/about' },
+  labs: { kicker: 'NEXT STAGE · 05', title: 'About: who am I', href: '/about' },
   about: { kicker: 'NEXT STAGE · 06', title: "Contact: let's talk", href: '/contact' },
 };
 
