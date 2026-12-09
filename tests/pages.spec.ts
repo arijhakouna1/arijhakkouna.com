@@ -81,7 +81,7 @@ test('photo: AVIF + WebP sources, explicit size, alt text', async ({ page }) => 
   await expect(picture.locator('source[type="image/avif"]')).toHaveCount(1);
   await expect(picture.locator('source[type="image/webp"]')).toHaveCount(1);
   const img = picture.locator('img');
-  await expect(img).toHaveAttribute('alt', 'Arij Hakkouna, DevOps engineer in Tunis');
+  await expect(img).toHaveAttribute('alt', 'Arij Hakkouna, DevOps Engineer');
   await expect(img).toHaveAttribute('width', /\d+/);
   await expect(img).toHaveAttribute('height', /\d+/);
 });
