@@ -28,7 +28,7 @@
     "sudo hire-arij"
   ],
   "commands": {
-    "help": "Available commands:\n  whoami       who I am\n  experience   my changelog\n  skills       what I know, and how well\n  stack        my daily tools\n  services     what I can do for you\n  challenges   what I solved\n  languages    how we can talk\n  status       am I available?\n  contact      how to reach me\n  date         time in Tunis\n  vibe-check   a little honesty\n  clear        clean the screen",
+    "help": "Available commands:\n  whoami       who am I\n  experience   my changelog\n  skills       what I know, and how well\n  stack        my daily tools\n  services     what I can do for you\n  challenges   what I solved\n  languages    how we can talk\n  status       am I available?\n  contact      how to reach me\n  date         time in Tunis\n  vibe-check   a little honesty\n  clear        clean the screen",
     "whoami": "Arij Hakkouna · DevOps engineer · Tunis\nFrom intern to DevOps consultant (2023 – 2026).\nPink outside, Production inside.",
     "experience": "v3  DevOps Consultant      2025 – 2026  · whole DevOps scope from March 2026, migration of 14 services\nv2  Junior DevOps Engineer  2023 – 2025  · CI/CD v2, automated release chain, DevOps PO\nv1  DevOps Intern           2023         · Jenkins pipelines to declarative + Bash",
     "skills": "daily use  Linux · Bash · Docker · Docker Compose · Jenkins · Git · GitLab admin · Ansible · Nexus\nsolid      Terraform · Python · Vault · Keycloak · OpenLDAP · Nginx · DNS · Grafana · Microsoft 365\nbasics     Azure · AWS · Windows Server\nacademic   Kubernetes · Prometheus · PostgreSQL · MongoDB",

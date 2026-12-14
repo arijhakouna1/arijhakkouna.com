@@ -8,11 +8,11 @@
 - Email: hakkounaarij@gmail.com · LinkedIn: https://www.linkedin.com/in/arij-hakkouna-75455b1bb · GitHub: https://github.com/arijhakouna1 · Domain: https://arijhakkouna.com
 - Announcement bar: "✦ available now · full-time, freelance or per project · let's talk →" (mobile: "✦ available now · let's talk →")
 - Navigation, in this order: Services · Challenges · Experience · Labs · About · [EN · FR switch: hidden in V1] · button "Let's talk" (→ /contact). Logo + "Arij Hakkouna / DevOps Engineer" on the left (→ /).
-- Site map / stage bar, 6 stages: 01 Services (what I do) · 02 Challenges (what I solved) · 03 Experience (what I did) · 04 Labs (what I build) · 05 About (who I am) · 06 Contact (let's talk)
+- Site map / stage bar, 6 stages: 01 Services (what I do) · 02 Challenges (what I solved) · 03 Experience (what I did) · 04 Labs (what I build) · 05 About (who am I) · 06 Contact (let's talk)
 - "Back to top" button "↑ Back to top" above the slogan band on every page
 - Slogan band before the footer: "Pink outside," (#F3A9BD) "Production inside" (#C9E7B3) on forest green #1E3B28
 - Footer: light logo · "© 2026 Arij Hakkouna · AH Services · Tunis" · green dot + "all systems calm · in production since 2023" · links Email · LinkedIn · GitHub
-- "Next stage" card at the bottom of each inner page, exact texts: Services → "NEXT STAGE · 02" + "Challenges: what I solved" · Challenges → "NEXT STAGE · 03" + "Experience: what I did" · Experience → "NEXT STAGE · 04" + "Labs: what I build" · Labs → "NEXT STAGE · 05" + "About: who I am" · About → "NEXT STAGE · 06" + "Contact: let's talk"
+- "Next stage" card at the bottom of each inner page, exact texts: Services → "NEXT STAGE · 02" + "Challenges: what I solved" · Challenges → "NEXT STAGE · 03" + "Experience: what I did" · Experience → "NEXT STAGE · 04" + "Labs: what I build" · Labs → "NEXT STAGE · 05" + "About: who am I" · About → "NEXT STAGE · 06" + "Contact: let's talk"
 - Logo lock-up: mark + "Arij Hakkouna" + small "DevOps Engineer"; brand lock-up "AH" mark + "SERVICES" (see reference/brand)
 - Challenge cards end with "Read more →"
 - 404 page: "This page failed the pipeline. Rolling back to home…" + button "Back to home"
@@ -203,7 +203,7 @@
   - Under chapter 02: two small buttons "Instagram ↗" https://www.instagram.com/devops_isima/ and "Facebook ↗" https://www.facebook.com/devops.isima (new tab, rel="noopener noreferrer")
 - Terminal teaser: handwritten "prefer the command line? me too" · "Ask my terminal: whoami, skills, challenges, contact…" · button ">_ try my terminal"
 - 05.1 how I work: **Autonomy** — I plan, decide and deliver, without waiting to be asked. · **Ownership** — I treat the work as if the company were mine. · **Solution-first under pressure** — When the pressure rises, I keep problems moving forward. · **Multitasking** — Alongside a full-time DevOps job: engineering classes on weekends and a bachelor's in the evenings, with very good results. · **Knowledge sharing** — I explain, unblock and support my colleagues.
-- "What I'm looking for ·" "A healthy, collaborative team with a young mindset, that values what people bring. Open to relocating anywhere."
+- "What I'm looking for ·" "A healthy, collaborative team that stays curious, moves fast and values what everyone brings. Open to relocating anywhere."
 - 05.2 education: **ESPRIT** — Engineering degree in software engineering · classes completed — expected 2027 · **ESEN** — Bachelor's in e-marketing and digital strategy, one-year accelerated track, evening classes — Oct 2025 – Jun 2026 · **ISIMA** — Bachelor's in systems and network engineering — 2020 – 2023
   - box: handwritten "a marketing degree? plot twist, not a detour" · "Good engineers also need to explain their work. It is why this site and my posts look and sound the way they do. **My craft stays DevOps.**"
 - 05.3 languages: Arabic · native · French · B2 · English · B2 · Turkish · B1 · German · A1
@@ -223,7 +223,7 @@
 - `help`:
 ```
 Available commands:
-  whoami       who I am
+  whoami       who am I
   experience   my changelog
   skills       what I know, and how well
   stack        my daily tools
