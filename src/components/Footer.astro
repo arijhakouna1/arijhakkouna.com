@@ -40,6 +40,13 @@ import Logo from './Logo.astro';
     justify-content: space-between;
     align-items: center;
   }
+  /* Mobile: the round ">_" terminal button is fixed bottom-right (58px + 16px, plus the iPhone home bar).
+     Extra room under the footer so it never covers the end of the page. */
+  @media (max-width: 767px) {
+    .footer__inner {
+      padding-bottom: calc(36px + 58px + 16px + env(safe-area-inset-bottom, 0px));
+    }
+  }
   .footer__brand {
     display: flex;
     align-items: center;
