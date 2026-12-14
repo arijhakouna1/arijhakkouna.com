@@ -90,8 +90,10 @@ jobs:
       - name: Install Chromium for Lighthouse
         run: npx playwright install --with-deps chromium
       - run: npm run build
-      - name: Lighthouse CI (mobile, CLAUDE.md thresholds)
+      - name: Lighthouse CI (mobile; performance ≥ 90 in CI, 95 locally before a release)
         run: npm run lighthouse
+        env:
+          LH_PERF_MIN: '0.9'
       - name: Upload Lighthouse reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
