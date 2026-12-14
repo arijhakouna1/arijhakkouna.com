@@ -46,7 +46,7 @@ mobile (backdrop click, sticky tab, stage-dot reveal).
 
 ## Lighthouse (mobile, median of 3 runs)
 
-Thresholds (CLAUDE.md §5): Performance ≥ 95 · Accessibility 100 · Best Practices 100 · SEO 100.
+Thresholds: Performance ≥ 95 · Accessibility 100 · Best Practices 100 · SEO 100.
 
 | Page | Performance | Accessibility | Best Practices | SEO | LCP |
 |---|---|---|---|---|---|

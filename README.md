@@ -3,7 +3,6 @@
 Professional portfolio of Arij Hakkouna, DevOps Engineer in Tunis (AH Services).
 Static site built with [Astro](https://astro.build), TypeScript strict, plain CSS. No UI framework.
 
-- Rules for contributors (human or AI): [`CLAUDE.md`](CLAUDE.md)
 - Every visible text: [`CONTENT.md`](CONTENT.md) → typed copies in `src/content/en/`
 - Validated design: `reference/mockups/` (desktop 1440 px, mobile 390 px)
 
@@ -34,7 +33,8 @@ npx playwright install chromium webkit   # once: test browsers, downloaded into 
 npm test                 # Playwright: Chromium + WebKit × 390×844, 768×1024, 1440×900
 npm run check:html       # html-validate on dist/ (config: .htmlvalidate.json)
 npm run check:links      # internal links + anchors, external links (LinkedIn blocks robots: warning only)
-npm run lighthouse       # Lighthouse CI, mobile, 3 runs per page, CLAUDE.md §5 thresholds
+npm run lighthouse       # Lighthouse CI, mobile, 3 runs per page: Performance ≥ 95, other categories 100
+npm run lighthouse:release  # build + Lighthouse at ≥ 95: run it before every production release
 npm run audit            # everything above, in order (check, build, html, links, tests, Lighthouse)
 ```
 
@@ -65,13 +65,13 @@ the build never inlines scripts or styles (`astro.config.mjs`: `inlineStylesheet
 `assetsInlineLimit: 0`) and components never use `style="…"` (accent colours are classes, `.bg-*`).
 Allowed third parties: Web3Forms (`api.web3forms.com`, form) and Cloudflare Web Analytics
 (`static.cloudflareinsights.com`, `cloudflareinsights.com`). Adding any other one means updating the CSP.
-`Permissions-Policy` keeps `interest-cohort=()` as specified; Chrome logs a harmless warning for it.
 
 ## Environment
 
 | Name | Kind | Where | Notes |
 |---|---|---|---|
 | `PUBLIC_WEB3FORMS_ACCESS_KEY` | variable | GitHub Environments `preview` and `production` | Web3Forms access key, public by design (it is in the HTML). Without it the form shows the error message. |
+| `SITE_URL` | variable (optional) | GitHub Environment `production` | Public address for canonical URLs, sitemap, robots.txt and the social image. Empty = `https://arijhakkouna.com`. Temporary value until the domain exists: the `pages.dev` address. |
 | `CLOUDFLARE_API_TOKEN` | secret | GitHub Environments `preview` and `production` | Custom token: Account → Cloudflare Pages → Edit, this account only. |
 | `CLOUDFLARE_ACCOUNT_ID` | secret | GitHub Environments `preview` and `production` | Cloudflare account ID. |
 
@@ -113,5 +113,5 @@ Cloudflare Pages project `arijhakkouna`, deployed by GitHub Actions (`.github/wo
 | `deploy.yml` | push to `develop` | preview deploy, environment `preview` |
 | `deploy.yml` | push to `main` | production deploy, environment `production`, waits for Arij's approval |
 
-Every account step (Cloudflare, GitHub, domain, Search Console) is in [DEPLOY.md](DEPLOY.md).
+In CI, Lighthouse Performance must be ≥ 90 (GitHub runners vary); locally, `npm run lighthouse:release` keeps ≥ 95.
 Secrets are stored in GitHub (Settings → Environments) only, never in this repository.

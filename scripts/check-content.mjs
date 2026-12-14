@@ -1,6 +1,6 @@
 // Fails the build if dist/ contains forbidden or broken-looking text.
 // Run automatically after `astro build` (see package.json "build").
-//   - PFE, GitLab CI, Lorem, TODO           → content rules of CLAUDE.md / leftovers
+//   - PFE, GitLab CI, Lorem, TODO           → content rules / leftovers
 //   - undefined, NaN, [object Object]       → template bugs leaking into the page
 // Pages (.html), feeds and text files are checked in full. JS bundles are checked for the content words
 // only: minified code can legitimately contain "undefined" or "NaN".
@@ -22,7 +22,7 @@ const BUG_RULES = [
   { name: '[object Object]', re: /\[object Object\]/ },
 ];
 
-// Allowed exceptions: [file (relative to dist), rule name]. CLAUDE.md allows a photo TODO before Arij adds
+// Allowed exceptions: [file (relative to dist), rule name]. A photo TODO was allowed before Arij added
 // the photo; the photo is in place, so the list is empty.
 const ALLOW = [];
 

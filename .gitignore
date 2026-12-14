@@ -30,3 +30,11 @@ desktop.ini
 
 # Lighthouse CI reports
 .lighthouseci/
+
+# private working files: kept locally, never published
+CLAUDE.md
+LISEZMOI.md
+DEPLOY.md
+*prompt*
+*PROMPT*
+*Prompt*

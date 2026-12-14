@@ -6,7 +6,7 @@
 
 <!-- 390 / 768 / 1440 if the change is visible. CI uploads them as the "playwright" artifact. -->
 
-## Definition of done (CLAUDE.md §5)
+## Definition of done
 
 - [ ] All visible text comes from `CONTENT.md`, verbatim; nothing invented
 - [ ] No secret, token, account ID, internal hostname or company detail in code, commits or this description
