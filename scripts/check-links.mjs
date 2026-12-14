@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const SITE = 'https://arijhakkouna.com';
+const SITE = process.env.SITE_URL || 'https://arijhakkouna.com';
 const dist = decodeURIComponent(new URL('../dist/', import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
 const internalOnly = process.argv.includes('--internal-only');
 

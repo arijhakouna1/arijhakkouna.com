@@ -2,9 +2,17 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// Public address of the site (canonical URLs, sitemap, robots.txt, social image).
+// Default: the final domain. The production deploy can override it with the SITE_URL variable
+// (GitHub Environment "production"), e.g. https://arijhakkouna.pages.dev until the domain is bought.
+const SITE_URL = process.env.SITE_URL || 'https://arijhakkouna.com';
+if (!/^https:\/\/[a-z0-9.-]+$/.test(SITE_URL)) {
+  throw new Error(`SITE_URL must look like https://example.com (no path, no trailing slash), got "${SITE_URL}"`);
+}
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://arijhakkouna.com',
+  site: SITE_URL,
   output: 'static',
   trailingSlash: 'never',
   build: {

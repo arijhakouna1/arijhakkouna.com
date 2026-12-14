@@ -3,7 +3,7 @@ import { routes } from './routes';
 import { seo } from '../src/content/en/seo';
 import { site } from '../src/content/en/site';
 
-const SITE = 'https://arijhakkouna.com';
+const SITE = process.env.SITE_URL || 'https://arijhakkouna.com';
 
 const expectedTitle: Record<string, string | undefined> = {
   home: seo.home.title,
