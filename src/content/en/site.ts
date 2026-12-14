@@ -95,6 +95,7 @@ export const nextStage: Partial<Record<StageKey, NextStageText>> = {
 };
 
 export const notFound = {
+  title: 'Page not found · Arij Hakkouna',
   text: 'This page failed the pipeline. Rolling back to home…',
   button: { label: 'Back to home', href: '/' } satisfies Link,
 } as const;

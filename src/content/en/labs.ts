@@ -11,7 +11,7 @@ export const labs = {
       badge: 'live · the site you are reading',
       title: 'This portfolio, shipped like production',
       text: 'Astro, built and deployed by GitHub Actions to Cloudflare, with HTTPS, security headers and a spam-protected form.',
-      button: { label: 'See it on GitHub', href: 'https://github.com/arijhakouna1' },
+      button: { label: 'See it on GitHub', href: 'https://github.com/arijhakouna1/arijhakkouna.com' },
       flowTitle: 'How this site ships',
       flow: [
         { name: 'feature/*', note: 'one change per branch' },

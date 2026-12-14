@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { notFound } from '../content/en';
 ---
 
-<BaseLayout title={notFound.text} description={notFound.text} current={null} index={false}>
+<BaseLayout title={notFound.title} description={notFound.text} current={null} index={false}>
   <section class="nf">
     <div class="container nf__inner">
       <h1>{notFound.text}</h1>
