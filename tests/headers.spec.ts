@@ -81,7 +81,6 @@ test.describe('security headers', () => {
       const violations = await withHeaders(page);
       const consoleMessages: string[] = [];
       page.on('console', (msg) => {
-        // Chrome warns (not errors) about 'interest-cohort' in Permissions-Policy: kept as requested, see README.
         if (msg.type() === 'error') consoleMessages.push(msg.text());
       });
       const response = await page.goto(route.path);
